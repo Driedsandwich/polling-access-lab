@@ -46,13 +46,14 @@ npx tsc --noEmit
 - `npm run fetch` は [出典マニフェスト](data/manifests/source-manifest.json) の原本を `.cache/raw/` に取得し照合します。e-Stat の境界 ZIP は、同じ境界でも取得ごとに格納時刻や個々の図形の順番が変わります。原本の SHA-256 とともに、計算に使う小地域コードと図形の組を整列し、座標系定義と合わせた内容の SHA-256 を保存します。原本の内容を更新するときは変更を照合し、`npm run fetch -- --refresh` で版を更新します。位置 CSV・調査表の参照用写しと PDF 転記も対応する版に更新します。
 - `npm run calculate` の前に、[高松市公式ページの PDF（令和8年8月版）](https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/senkyo/oshirase/ichiran.files/202608itiran.pdf) の区域欄を手元で転記します。UTF-8 の CSV を `_private_inputs/districts_takamatsu.csv` に置き、ヘッダーは `投票区,投票所,町字,番地の範囲,出典URL,版` とします。1行につき投票区×町字を1件、投票区は「第N区」、出典URLは上記PDF、版は資料表題に合わせます。第54区の「―」は行にしません。丁目や甲乙丙を保持し、同じ町字が複数区にある場合は区ごとに行を作ります。改行や区切りを含むセルは CSV の引用符で囲みます。番地範囲は手元に保持し、人口を番地別に割り当てるための入力には使いません。
 - `npm run build` は同梱の投票区集計から静的 API を再生成できます。画面を読む場合や API・MCP を使う場合は区域表の準備や原本の取得は不要です。第三者への配布には静的サイトと投票区集計を使用します。
+- Playwright の Chromium と日本語フォントを用意し、`npm run screens && npm run submission` で画面を撮り直してからブラウザーの版・横あふれを含む提出用の数値と図を更新します。
+- `npm run screens -- --check-only` は画面の計測と操作試験を実行して `submission/screens/check.json` を更新します。実際に使用した Chromium の字体は `platformFonts` に記録します。WebKit と Firefox は起動できた場合に幅を測り、起動できない場合は `unavailable` と記録します。
+- `npm run check:pages` は `site/` を `/polling-access-lab/` 配下で配信し、入口・API・モジュールなどの応答、公開 URL の参照先、欠番や深い誤 URL からの復帰を検査します。
+
+伊賀の GTFS 結合試験を提出用の試験件数に含める場合は、`bash packages/transit-core/scripts/fetch-data.sh`、`npm run test:iga`、`npm run submission -- --include-iga` の順に実行します。
 
 ## 出典
 
 出典の帰属と原文引用は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) に記録。第63区は位置 CSV の旧会場（国分寺中学校体育館）を市の2026年8月一覧と照合し、国分寺図書館の公式施設座標に置き換えました。ことでんバスは GTFS データリポジトリの香川県一覧で配布を確認できなかったため、事業者の公式 ZIP を採用しました。[高松市の案内](https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/senkyo/oshirase/ichiran.html)・[リポジトリの香川県一覧](https://api.gtfs-data.jp/v2/feeds?pref=37)・[ことでんバス公式](https://www.kotoden.co.jp/publichtm/gtfs/index.html)
 
-ブラウザー検証は Playwright の Chromium をセットアップして `npm run screens` で再実行できます。WebKit と Firefox が利用できる環境では、同じコマンドで390px幅の検証結果も記録します。数字や施設名を含む日本語を撮影するため、環境側に日本語のゴシック体を用意します。図と提出用の数値は、画面検証のあとに `npm run submission` で再生成できます。
-
-伊賀の GTFS 結合試験を提出用の試験件数に含める場合は、`bash packages/transit-core/scripts/fetch-data.sh`、`npm run test:iga`、`npm run submission -- --include-iga` の順に実行します。
-
-テスト結果・データ件数・属性数は [提出用の数値](submission/facts.json) に記録。スクリーンショットと SVG は `submission/` に収録しています。
+テスト結果・データ件数・属性数は [提出用の数値](submission/facts.json) に記録。画面の検証記録と説明図は `submission/` に収録しています。

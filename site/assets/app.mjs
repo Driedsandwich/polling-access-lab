@@ -14,6 +14,8 @@ const count = number => number === null ? 'データなし' : countFormatter.for
 const people = number => number === null ? 'データなし' : `${count(number)}人`;
 const minutes = number => number === null ? 'データなし' : `${count(number)}分`;
 const modeNames = { walk: '徒歩のみ', bus_walk: '徒歩＋直通バス' };
+const missingPopulation = '人口推計なし';
+const allRoutesUncalculated = (population, result) => population > 0 && result.uncalculated === population;
 
 let places, baseline, geography, assumptions;
 let draft = null;
@@ -80,7 +82,8 @@ function renderDistricts(limit, travelMode, comparison) {
     const value = document.createElement('strong');
     const current = district.current[travelMode].thresholds[limit];
     const changed = comparison.closedId === district.id ? comparison.district.changed : null;
-    value.textContent = changed ? `${people(current.over)} → ${people(changed.over)}` : people(current.over);
+    value.textContent = district.estimatedPopulation === null ? missingPopulation
+      : changed ? `${people(current.over)} → ${people(changed.over)}` : people(current.over);
     row.append(label, value);
     if (current.uncalculated || changed?.uncalculated || district.unmatchedAreaRows) {
       const note = document.createElement('small');
@@ -98,13 +101,27 @@ function renderDistricts(limit, travelMode, comparison) {
 
 function renderDraftState() {
   const node = get('draft-state');
-  const pending = applied
-    ? Number(closed.value) !== applied.closure.closedId || Number(destination.value) !== applied.destinationId
-    : Boolean(closed.value);
-  node.dataset.pending = String(pending);
-  node.textContent = pending
-    ? '編集中。「変更案を比較」で結果に反映します。'
-    : applied ? '選んだ閉鎖案を適用中です。' : 'まず「閉鎖する投票所」を選びます。';
+  const isCurrent = applied && Number(closed.value) === applied.closure.closedId
+    && Number(destination.value) === applied.destinationId;
+  const canApply = Boolean(draft && destination.value && !isCurrent);
+  const cancel = applied ? ' 適用中の案を解除するには「取り消す」を押してください。' : '';
+  node.dataset.pending = String(canApply);
+  apply.disabled = !canApply;
+  reset.disabled = !closed.value && !applied;
+  const selection = get('destination-selection');
+  selection.hidden = !destination.value;
+  selection.textContent = destination.value ? destination.selectedOptions[0].textContent : '';
+  if (isCurrent) {
+    node.textContent = '選んだ閉鎖案を適用中です。' + cancel;
+  } else if (canApply) {
+    node.textContent = '編集中。「変更案を比較」で結果に反映します。';
+  } else if (!closed.value) {
+    node.textContent = '「閉鎖する投票所」を選んでください。' + cancel;
+  } else if (draft) {
+    node.textContent = '「代替先の投票所」を選んでください。' + cancel;
+  } else {
+    node.textContent = (status.hidden ? '代替先の候補を読み込み中です。' : '閉鎖する投票所を選び直してください。') + cancel;
+  }
 }
 
 function render() {
@@ -114,6 +131,9 @@ function render() {
   const { city, district } = comparison;
   const isApplied = comparison.closedId !== null;
   const a = assumptions;
+  const noPopulation = district?.estimatedPopulation === null;
+  const currentAllUncalculated = district && allRoutesUncalculated(district.estimatedPopulation, district.current);
+  const changedAllUncalculated = district && allRoutesUncalculated(district.estimatedPopulation, district.changed);
 
   setNumber('hero-number', comparison.newOver);
   setNumber('current-over', city.current.over);
@@ -126,8 +146,25 @@ function render() {
     ? `適用中の案　第${comparison.closedId}区 → 第${comparison.destinationId}区`
     : '閉鎖案は未設定';
   const heroTransition = get('hero-transition');
-  heroTransition.hidden = !isApplied;
-  heroTransition.textContent = isApplied ? `基準以内に戻る人 ${people(district.transition.relieved)}` : '';
+  const comparable = district?.transition.comparable > 0;
+  heroTransition.hidden = !comparable;
+  heroTransition.textContent = comparable ? `基準以内に戻る人 ${people(district.transition.relieved)}` : '';
+  const heroComparability = get('hero-comparability');
+  const comparability = [];
+  if (isApplied && !comparable) {
+    const population = people(district.estimatedPopulation);
+    if (noPopulation) comparability.push('対象区の人口推計がないため、改善・悪化を比較できません。');
+    else if (changedAllUncalculated) comparability.push(`変更案では対象区${population}全員の経路が未算定のため、改善・悪化を比較できません。`);
+    else if (currentAllUncalculated) comparability.push(`現状では対象区${population}全員の経路が未算定のため、改善・悪化を比較できません。`);
+    else comparability.push('対象区で両案ともに片道時間を出せた人がいないため、改善・悪化を比較できません。');
+  } else if (district?.transition.newlyUncalculated > 0) {
+    comparability.push(`対象区で新たに経路未算定 ${people(district.transition.newlyUncalculated)}。`);
+  }
+  if (comparability.length || city.current.estimated !== city.changed.estimated) {
+    comparability.push(`全市で片道時間を出せた人は ${people(city.current.estimated)} → ${people(city.changed.estimated)}。`);
+  }
+  heroComparability.hidden = !comparability.length;
+  heroComparability.textContent = comparability.join(' ');
   get('hero-condition').replaceChildren(...[
     `車なし・${modeNames[travelMode]}（歩く速さ ${a.walkingSpeedKmh} km/h）`,
     `片道の基準 ${limit}分`,
@@ -153,30 +190,31 @@ function render() {
   get('impact-district').textContent = isApplied ? `第${comparison.closedId}投票区` : '高松市全体';
   let impactNote = '閉鎖案を適用すると、対象の投票区の変化を表示します。';
   if (isApplied) {
-    impactNote = district.estimatedPopulation === null
-      ? 'この投票区では65歳以上人口を配分できず、推計人数はデータなしです。'
+    impactNote = noPopulation
+      ? '人口推計なし。この投票区では65歳以上人口を配分できませんでした。'
       : `対象区に配分した65歳以上 ${people(district.estimatedPopulation)}（推計）。`;
-    if (district.estimatedPopulation !== null && district.estimatedPopulation === district.current.uncalculated) {
-      impactNote += ' 現状は対象区の全員の経路が未算定です。';
-    }
+    if (currentAllUncalculated) impactNote += ' 現状は対象区の全員の経路が未算定です。';
+    if (changedAllUncalculated) impactNote += ' 変更案は対象区の全員の経路が未算定です。';
   }
   get('impact-note').textContent = impactNote;
   const current = district?.current ?? city.current;
   const changed = district?.changed ?? city.changed;
-  const rows = [tableRow(`片道 ${limit} 分超（推計）`, people(current.over), people(changed.over))];
+  const targetPeople = value => noPopulation ? missingPopulation : people(value);
+  const targetMinutes = value => noPopulation ? missingPopulation : minutes(value);
+  const rows = [tableRow(`片道 ${limit} 分超（推計）`, targetPeople(current.over), targetPeople(changed.over))];
   if (isApplied) {
-    rows.push(tableRow('片道時間の中央値', minutes(current.distribution.medianMinutes), minutes(changed.distribution.medianMinutes)));
-    rows.push(tableRow('片道時間\n（9割が収まる時間）', minutes(current.distribution.p90Minutes), minutes(changed.distribution.p90Minutes)));
+    rows.push(tableRow('片道時間の中央値', targetMinutes(current.distribution.medianMinutes), targetMinutes(changed.distribution.medianMinutes)));
+    rows.push(tableRow('片道時間\n（9割が収まる時間）', targetMinutes(current.distribution.p90Minutes), targetMinutes(changed.distribution.p90Minutes)));
   }
-  rows.push(tableRow(`${isApplied ? '対象区' : '全市'}の経路未算定`, people(current.uncalculated), people(changed.uncalculated)));
+  rows.push(tableRow(`${isApplied ? '対象区' : '全市'}の経路未算定`, targetPeople(current.uncalculated), targetPeople(changed.uncalculated)));
   get('impact-body').replaceChildren(...rows);
   get('population-note').textContent = `市全体で投票区に配分できた65歳以上は ${people(baseline.counts.estimatedPopulation)}（推計）。集計外の ${people(baseline.counts.populationOutsideEstimate)} は人口を投票区に配分できなかった人です。`;
   const note = get('transition-note');
   note.hidden = !isApplied;
   if (isApplied) {
     note.textContent = [
-      `対象区で新たに経路未算定 ${people(district.transition.newlyUncalculated)}`,
-      `両案で片道時間を出せた人 ${people(district.transition.comparable)}`,
+      `対象区で新たに経路未算定 ${targetPeople(district.transition.newlyUncalculated)}`,
+      `両案で片道時間を出せた人 ${targetPeople(district.transition.comparable)}`,
       district.unmatchedAreaRows ? '対応を確認できない区域あり' : ''
     ].filter(Boolean).join(' ／ ');
   }
@@ -192,8 +230,6 @@ closed.addEventListener('change', async () => {
   destination.replaceChildren();
   addOption(destination, '', id ? '候補を読み込み中…' : '先に閉鎖する投票所を選ぶ');
   destination.disabled = true;
-  apply.disabled = true;
-  reset.disabled = !id && !applied;
   renderDraftState();
   if (!id) return;
   try {
@@ -216,12 +252,10 @@ closed.addEventListener('change', async () => {
       reportError(error);
     }
   }
+  if (currentRequest === requestId) renderDraftState();
 });
 
-destination.addEventListener('change', () => {
-  apply.disabled = !draft || !destination.value;
-  renderDraftState();
-});
+destination.addEventListener('change', renderDraftState);
 apply.addEventListener('click', () => {
   if (!draft || !destination.value) return;
   applied = { closure: draft, destinationId: Number(destination.value) };
@@ -232,7 +266,6 @@ reset.addEventListener('click', () => {
   applied = null;
   closed.value = '';
   closed.dispatchEvent(new Event('change'));
-  reset.disabled = true;
   closed.focus();
   render();
 });

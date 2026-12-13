@@ -13,6 +13,7 @@
     "build": "node scripts/publish.mjs",
     "typecheck": "tsc --noEmit",
     "test": "npm run build:core && vitest run --reporter=default --reporter=json --outputFile=.cache/test-results.json",
+    "check:pages": "node scripts/check-pages.mjs",
     "screens": "node scripts/screens.mjs",
     "submission": "npm test && node scripts/submission.mjs",
     "test:iga": "vitest run --mode iga --reporter=default --reporter=json --outputFile=.cache/test-iga-results.json"

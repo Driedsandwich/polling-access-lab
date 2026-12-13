@@ -30,6 +30,7 @@
           <p id="hero-state">データを読み込み中</p>
         </div>
         <p id="hero-transition" class="quiet" hidden></p>
+        <p id="hero-comparability" class="quiet" hidden></p>
       </div>
       <p class="hero-definition">両案で片道時間を出せた人のうち、基準以内から基準超えに変わる人。</p>
       <p id="hero-population" class="quiet"></p>
@@ -84,14 +85,15 @@
         </div>
         <div class="field">
           <label for="destination">代替先の投票所</label>
-          <select id="destination" aria-describedby="candidate-note" disabled><option value="">投票所を選ぶ</option></select>
+          <select id="destination" aria-describedby="candidate-note destination-selection" disabled><option value="">投票所を選ぶ</option></select>
+          <p id="destination-selection" hidden></p>
           <small id="candidate-note">閉鎖する投票所から直線距離が近い5か所</small>
         </div>
         <div class="action-row">
           <button type="button" id="apply" disabled>変更案を比較 <span aria-hidden="true">→</span></button>
           <button type="button" id="reset" disabled>取り消す</button>
         </div>
-        <fieldset>
+        <fieldset aria-describedby="conditions-note">
           <legend>両案に使う条件</legend>
           <div class="field">
             <label for="mode">移動手段</label>
@@ -102,6 +104,7 @@
             <select id="threshold" disabled></select>
           </div>
         </fieldset>
+        <p id="conditions-note" class="quiet">移動手段と基準時間は、編集中でも現在の比較結果にすぐ反映されます。</p>
       </aside>
 
       <section class="impact card" aria-labelledby="impact-title">

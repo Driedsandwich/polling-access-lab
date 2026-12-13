@@ -1,10 +1,11 @@
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { extname, resolve, sep } from 'node:path';
 
 const site = fileURLToPath(new URL('../site', import.meta.url));
+export const pagesPrefix = '/polling-access-lab/';
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -15,6 +16,7 @@ const mime = {
 };
 
 export async function startServer({ port = 0, prefix = '/' } = {}) {
+  const notFound = prefix === pagesPrefix ? await readFile(resolve(site, '404.html')) : null;
   const server = createServer(async (request, response) => {
     try {
       if (!['GET', 'HEAD'].includes(request.method)) {
@@ -32,7 +34,8 @@ export async function startServer({ port = 0, prefix = '/' } = {}) {
       if (request.method === 'HEAD') response.end();
       else createReadStream(filename).on('error', () => response.destroy()).pipe(response);
     } catch {
-      response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('データなし');
+      response.writeHead(404, { 'Content-Type': mime[notFound ? '.html' : '.txt'], 'Cache-Control': 'no-store' });
+      response.end(request.method === 'HEAD' ? undefined : notFound ?? 'データなし');
     }
   });
   await new Promise((resolve, reject) => server.once('error', reject).listen(port, '127.0.0.1', resolve));

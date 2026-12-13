@@ -162,40 +162,53 @@
     "testsPassed": 58,
     "testSuites": {
       "standard": {
-        "total": 56,
-        "passed": 56
-      },
-      "igaIntegration": {
-        "total": 2,
-        "passed": 2
+        "total": 58,
+        "passed": 58
       }
     },
     "tscErrors": 0,
-    "siteBytes": 1333222,
+    "siteBytes": 1338113,
     "processedBytes": 612372,
-    "siteAndProcessedBytes": 1945594,
+    "siteAndProcessedBytes": 1950485,
     "apiFiles": 74,
     "mcpTools": [
       "list_polling_places",
       "district_access",
       "simulate_closure"
     ],
+    "screenSiteSha256": "1e74fb9e9f239e89300ed923abc4e97d36e1e2b81c20857aec175b7688e1fd21",
     "browser": "Chromium 149.0.7827.55",
     "overflow390Px": 0,
     "minControlHeightPx": 44,
     "minControlWidthPx": 44,
+    "platformFonts": {
+      "#new-label": [
+        ".SF NS",
+        "Hiragino Sans"
+      ],
+      "#changed-target": [
+        "Hiragino Sans",
+        ".SF NS"
+      ],
+      "#after-map svg text": [
+        "Hiragino Sans",
+        ".SF NS"
+      ],
+      "#hero-number": [
+        "Hiragino Sans",
+        ".SF NS"
+      ]
+    },
     "extraEngines": [
       {
         "engine": "webkit",
-        "status": "measured",
-        "version": "26.5",
-        "overflow390Px": 0
+        "status": "unavailable"
       },
       {
         "engine": "firefox",
         "status": "unavailable"
       }
     ],
-    "browserChecks": 18
+    "browserChecks": 22
   }
 }

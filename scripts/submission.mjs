@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
-import { fileUrls } from './files.mjs';
+import { fileUrls, siteFingerprint } from './files.mjs';
 import { selectComparison } from '../site/assets/access.mjs';
 import { escapeXml, mapMarkup } from '../site/assets/map.mjs';
 
@@ -15,6 +15,9 @@ const data = load('data/processed/access.json');
 const map = load('data/processed/map.json');
 const baseline = load('site/api/v1/districts.json');
 const read = load('site/api/v1/polling-places.json');
+const screens = load('submission/screens/check.json');
+assert.deepEqual(screens.dataVersion, data.dataVersion);
+assert.equal(screens.siteSha256, siteFingerprint(), '画面の検証記録を npm run screens で更新してください。');
 const a = data.assumptions;
 const closed = load('site/api/v1/closure/5.json');
 const comparison = selectComparison(baseline, closed, 6, a.defaultThresholdMinutes, a.defaultMode);
@@ -48,7 +51,7 @@ function comparisonPanel(x, label, state, placeId, active) {
   return [
     rect(x, 178, 432, 444, '#fff', 8, color.line),
     text(x + 216, 206, label, 19, color.ink, 700, 'middle'),
-    text(x + 216, 226, `高松市全体・片道${a.defaultThresholdMinutes}分超`, 14, color.muted, 400, 'middle'),
+    text(x + 216, 226, `全市・片道${a.defaultThresholdMinutes}分超 ／ 片道時間を算定 ${people(counts.estimated)}`, 14, color.muted, 400, 'middle'),
     text(x + 216, 266, people(counts.over), 38, color.teal, 750, 'middle'),
     rect(x + 1, 276, 430, 253, '#eef6fa'),
     group(x + 119, 276, mapMarkup(map, read.pollingPlaces, { focusId: placeId, closedId: active ? comparison.closedId : null, width: 194, height: 253 })),
@@ -73,7 +76,7 @@ put(figurePath + 'comparison.svg', svg('投票所を閉じる案の左右比較'
 
 function districtBars() {
   const rows = baseline.districts.map(row => ({
-    id: row.id, ...row.current[a.defaultMode].thresholds[a.defaultThresholdMinutes]
+    id: row.id, estimatedPopulation: row.estimatedPopulation, ...row.current[a.defaultMode].thresholds[a.defaultThresholdMinutes]
   }));
   const maximum = Math.max(...rows.map(row => row.over ?? 0));
   const tickSize = 500;
@@ -92,10 +95,13 @@ function districtBars() {
     const bars = list.map((row, i) => {
       const y = firstY + i * step;
       const width = row.over === null ? 0 : row.over * ratio;
+      const label = row.estimatedPopulation === null ? '人口推計なし'
+        : row.over === null && row.uncalculated > 0 ? `全員の経路未算定（${people(row.uncalculated)}）`
+        : format(row.over);
       return [
         text(left + 65, y, `${row.id === comparison.closedId ? '● ' : ''}第${row.id}区`, 13, color.ink, 600, 'end'),
         width > 0 ? rect(x, y - 9, width, 10, row.id === comparison.closedId ? '#0d5064' : '#397e8f', 2) : '',
-        text(x + width + 6, y, format(row.over), 12, color.muted, 550)
+        text(x + width + 6, y, label, 12, color.muted, 550)
       ].join('');
     });
     return [...axis, ...bars].join('');
@@ -138,8 +144,6 @@ await client.connect(new StdioClientTransport({
 const tools = (await client.listTools()).tools.map(tool => tool.name);
 await client.close();
 
-const screens = load('submission/screens/check.json');
-assert.deepEqual(screens.dataVersion, data.dataVersion);
 const siteBytes = sizes('site').reduce((sum, bytes) => sum + bytes, 0);
 const processedBytes = sizes('data/processed').reduce((sum, bytes) => sum + bytes, 0);
 const facts = {
@@ -173,9 +177,10 @@ const facts = {
     testSuites, tscErrors: 0,
     siteBytes, processedBytes, siteAndProcessedBytes: siteBytes + processedBytes,
     apiFiles: sizes('site/api/v1').length, mcpTools: tools,
-    browser: screens.browser, overflow390Px: screens.overflow390Px,
-    minControlHeightPx: Math.min(...screens.screenshots.map(result => result.minimumControlHeightPx)),
-    minControlWidthPx: Math.min(...screens.screenshots.map(result => result.minimumControlWidthPx)),
+    screenSiteSha256: screens.siteSha256, browser: screens.browser, overflow390Px: screens.overflow390Px,
+    minControlHeightPx: Math.min(...screens.layouts.map(result => result.minimumControlHeightPx)),
+    minControlWidthPx: Math.min(...screens.layouts.map(result => result.minimumControlWidthPx)),
+    platformFonts: screens.platformFonts,
     extraEngines: screens.extraEngines.map(({ engine, status, version, overflow390Px }) => ({ engine, status, version, overflow390Px })),
     browserChecks: screens.verified.length
   }

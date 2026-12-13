@@ -47,6 +47,7 @@ h2, h3, legend { font-size: 1rem; font-weight: 730; }
 .hero-number.missing { font-size: 1.5rem; }
 #hero-state { font-size: .875rem; font-weight: 700; }
 #hero-transition { font-weight: 650; }
+#hero-comparability { color: var(--accent-dark); font-weight: 700; }
 .hero-definition { font-size: .875rem; }
 .conditions {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; list-style: none;
@@ -72,6 +73,7 @@ select {
 }
 select:disabled { background: #f4f7f8; color: var(--muted); opacity: 1; }
 .field small { display: block; color: var(--muted); font-size: .875rem; margin-top: 4px; }
+#destination-selection { margin-top: 4px; font-size: .875rem; font-weight: 650; overflow-wrap: anywhere; }
 .action-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; margin-top: 12px; }
 button {
   padding: 4px 9px; border: 1px solid var(--control-line); font-weight: 720; font-size: .875rem;
@@ -82,6 +84,7 @@ button {
 button:disabled, #apply:disabled { border-color: var(--control-line); background: #edf2f4; color: var(--muted); cursor: default; }
 fieldset { margin: 14px 0 0; padding: 8px 0 0; border: 0; border-top: 1px solid var(--line); min-width: 0; }
 legend { padding: 0 8px 0 0; }
+#conditions-note { margin-top: 6px; }
 .results { grid-area: comparison; min-width: 0; }
 .comparison-title, .comparison-caption { display: inline; }
 .comparison-caption { margin-inline-start: 8px; }
