@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="高松市の投票所を閉じた場合の高齢者の移動時間を、徒歩とバスで比較します。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>投票所まで何分｜高松市</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/app.mjs"></script>
+</head>
+<body>
+  <header class="site-header"><div class="wrap masthead">
+    <div class="brand"><img src="./assets/icon.svg" width="36" height="36" alt="">投票所まで何分</div>
+    <div class="top-links"><a href="#method">試算の根拠</a><a href="./api/v1/index.json">API</a></div>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="location"><span></span> 香川県高松市 <span class="separator">/</span> <span id="scope">投票区</span></p>
+      <h1>現状と変更案を比べる</h1>
+      <p class="instruction">まず「閉鎖する投票所」を選んでください。</p>
+      <p class="credit">出典　高松市・ことでんバス・国勢調査（e-Stat）・国土数値情報</p>
+    </div>
+
+    <section class="hero" aria-labelledby="new-label">
+      <div class="hero-metric" aria-live="polite">
+        <h2 id="new-label">新たに基準を超える人口</h2>
+        <div id="hero-number" class="hero-number">—</div>
+        <p id="hero-state">データを読み込み中</p>
+      </div>
+      <div class="hero-note">
+        <strong>65歳以上の推計</strong>
+        <span id="hero-condition">試算（車なし・歩く速さ・時間の上限を仮定）</span>
+      </div>
+    </section>
+
+    <p id="app-error" class="error" role="alert" hidden></p>
+    <noscript><p class="error">比較画面には JavaScript が必要です。集計表は <a href="./api/v1/districts.json">静的 API</a> から読めます。</p></noscript>
+
+    <div class="workbench">
+      <aside class="controls card" aria-labelledby="settings-title">
+        <h2 id="settings-title">閉鎖案の設定</h2>
+        <div class="field">
+          <label for="closed">閉鎖する投票所</label>
+          <select id="closed" disabled><option value="">投票所を選ぶ</option></select>
+        </div>
+        <div class="field">
+          <label for="destination">代替先</label>
+          <select id="destination" aria-describedby="candidate-note" disabled><option value="">先に閉鎖する投票所を選ぶ</option></select>
+          <small id="candidate-note">閉鎖する投票所から直線距離が近い5か所</small>
+        </div>
+        <div class="action-row">
+          <button type="button" id="apply" disabled>変更案を比較 <span aria-hidden="true">→</span></button>
+          <button type="button" id="reset" disabled>取り消す</button>
+        </div>
+        <fieldset>
+          <legend>比較条件</legend>
+          <div class="field">
+            <label for="mode">移動手段</label>
+            <select id="mode" disabled><option value="bus_walk">徒歩＋直通バス</option><option value="walk">徒歩のみ</option></select>
+          </div>
+          <div class="field">
+            <label for="threshold">片道の基準</label>
+            <select id="threshold" disabled></select>
+          </div>
+          <p id="control-note" class="quiet">試算の条件を読み込み中</p>
+        </fieldset>
+      </aside>
+
+      <div class="results">
+        <div class="comparison" aria-label="現状と変更案の比較">
+          <section class="map-card card before" aria-labelledby="before-title">
+            <h2 id="before-title"><span></span>現状</h2>
+            <div class="map-summary">
+              <p class="map-caption">高松市全体・基準超過</p>
+              <p class="map-count" id="current-over">—</p>
+              <p class="map-caption" id="current-uncalculated"></p>
+              <p class="map-target" id="current-target">現行の投票所</p>
+            </div>
+            <div class="map" id="before-map"></div>
+          </section>
+          <section class="map-card card after" aria-labelledby="after-title">
+            <h2 id="after-title"><span></span>変更案</h2>
+            <div class="map-summary">
+              <p class="map-caption">高松市全体・基準超過</p>
+              <p class="map-count" id="changed-over">—</p>
+              <p class="map-caption" id="changed-uncalculated"></p>
+              <p class="map-target" id="changed-target">閉鎖案は未設定</p>
+            </div>
+            <div class="map" id="after-map"></div>
+          </section>
+        </div>
+        <div class="map-note">
+          <div class="legend"><span><i class="mark dot"></i>投票所</span><span><i class="mark ring"></i>比較する投票所</span><span><i class="mark cross">×</i>閉鎖</span></div>
+          <span>行政界　国土交通省「国土数値情報」</span>
+        </div>
+
+        <section class="impact card" aria-labelledby="impact-title">
+          <div class="section-heading"><h2 id="impact-title">影響の内訳</h2><span id="impact-district">高松市全体</span></div>
+          <p id="impact-note" class="quiet">閉鎖案を設定すると、対象の投票区の変化を表示します。</p>
+          <table id="impact-table">
+            <thead><tr><th scope="col">指標</th><th scope="col">現状</th><th scope="col">変更案</th></tr></thead>
+            <tbody id="impact-body"></tbody>
+          </table>
+          <p id="population-note" class="quiet"></p>
+          <p id="transition-note" class="quiet" hidden></p>
+        </section>
+      </div>
+    </div>
+
+    <details class="support card" id="district-list">
+      <summary>投票区ごとの基準超過人口を見る</summary>
+      <div id="district-rows" class="district-rows"></div>
+    </details>
+    <details class="support card" id="method">
+      <summary>計算の条件・データの出典</summary>
+      <div class="method-inner">
+        <p id="method-conditions"></p>
+        <p>2020年の国勢調査を使用。小地域の境界の重心を代表点とし、複数の投票区にまたがる人口は均等に配分します。集計外の人口と、往復時間を出せなかった推計人口があります。</p>
+        <p>人口は居住者の推計です。道路や坂道、段差、バスの運賃、乗り換え、鉄道、船は計算対象外です。地図には高松市の行政界と投票所の位置を表示します。</p>
+        <ul id="source-list"></ul>
+        <p id="version"></p>
+        <p><a href="./openapi.json">OpenAPI 3.1</a>　<a href="./llms.txt">AI 向けガイド</a></p>
+      </div>
+    </details>
+    <footer class="site-footer"><span>投票所まで何分</span><a id="official-link" href="https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/senkyo/oshirase/ichiran.html">自分の投票区は高松市の案内で確認 ↗</a></footer>
+  </main>
+</body>
+</html>

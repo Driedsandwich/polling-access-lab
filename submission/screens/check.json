@@ -1,0 +1,80 @@
+{
+  "browser": "Chromium 159.0.8154.6",
+  "basePath": "/polling-access-lab/",
+  "dataVersion": {
+    "retrievedOn": "2026-12-13",
+    "sha256Prefix": "fb6939a34f37"
+  },
+  "scenario": {
+    "closedId": 5,
+    "destinationId": 6,
+    "thresholdMinutes": 20,
+    "mode": "bus_walk",
+    "newOver": 2204
+  },
+  "overflow390Px": 0,
+  "screenshots": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "initial",
+      "image": "390-initial.png",
+      "viewportPx": 390,
+      "scrollWidthPx": 390,
+      "overflowPx": 0,
+      "minimumControlHeightPx": 44
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "closure",
+      "image": "390-closure.png",
+      "viewportPx": 390,
+      "scrollWidthPx": 390,
+      "overflowPx": 0,
+      "minimumControlHeightPx": 44
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "state": "initial",
+      "image": "1440-initial.png",
+      "viewportPx": 1440,
+      "scrollWidthPx": 1440,
+      "overflowPx": 0,
+      "minimumControlHeightPx": 44
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "state": "closure",
+      "image": "1440-closure.png",
+      "viewportPx": 1440,
+      "scrollWidthPx": 1440,
+      "overflowPx": 0,
+      "minimumControlHeightPx": 44
+    }
+  ],
+  "verified": [
+    "initial",
+    "candidate_options",
+    "selection_before_apply",
+    "closure_comparison",
+    "all_thresholds_and_modes",
+    "reset",
+    "missing_data",
+    "touch_target_height",
+    "horizontal_overflow",
+    "no_javascript_errors",
+    "no_cookies",
+    "same_origin_get_only"
+  ]
+}

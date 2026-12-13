@@ -1,0 +1,33 @@
+{
+  "name": "polling-access-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "build:core": "tsc -p packages/transit-core/tsconfig.build.json",
+    "calculate": "npm run build:core && node scripts/calculate.mjs",
+    "build": "node scripts/publish.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build:core && vitest run --reporter=default --reporter=json --outputFile=.cache/test-results.json",
+    "screens": "node scripts/screens.mjs",
+    "submission": "npm test && node scripts/submission.mjs",
+    "test:iga": "vitest run --root packages/transit-core test/integration"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "fflate": "0.8.3",
+    "shapefile": "0.6.6",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "playwright": "1.61.1",
+    "typescript": "~5.9.3",
+    "vite": "~6.4.0",
+    "vitest": "^3.2.6"
+  }
+}

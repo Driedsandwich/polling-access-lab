@@ -1,0 +1,22 @@
+# 投票所まで何分 | Polling Access Lab
+
+> 高松市の投票所を1か所閉じ、近い5か所から代替先を選ぶ試算。Estimates compare one polling-place closure at a time in Takamatsu, Kagawa, Japan.
+
+## 日本語
+
+- [API の入口](./api/v1/index.json) — 収録ファイルと投票区 ID。第54区は対象外。
+- [投票所](./api/v1/polling-places.json) — `id`、名称、緯度経度、出典 ID。第63区は現会場の図書館の位置。
+- [現状](./api/v1/districts.json) — 投票区 `id`、65歳以上人口の推計、片道時間の人口加重分位、各基準を超える人数。`city` は全市の合計。
+- [閉鎖案の例](./api/v1/closure/5.json) — URL の数字は閉鎖する投票区 ID。`candidates[].destinationId` が代替先。`changed` に変更後の当該区の数、`changes` に指標の差、`transitions` に超過や算定可否の変化。
+- [試算条件](./api/v1/assumptions.json) — 徒歩速度、日曜ダイヤ、往復の時間帯、版と出典。
+- [OpenAPI 3.1](./openapi.json) — GET で読む静的 JSON。URL と JSON のキーで条件を指定。
+
+`walk` は徒歩のみ、`bus_walk` は徒歩とことでん直通バスを許す。基準は15、20、30分（既定20分）。ちょうど基準の時間は基準以内。基準超過の推計人口には `over`、新たに基準を超える人口には `newOver` を使う。前後の時間が出る人のうち、新たに超えた人が `newOver`、超過が解消された人が `relieved`。両者が既知なら比較可能な人口での純増は `newOver - relieved`。前後の全市値を比較する場合は未算定の変化も併記する。null は「データなし」。経路未算定は `uncalculated`。配分できなかった人口は `counts.populationOutsideEstimate`。回答には `dataVersion`、根拠の `evidenceIds` と該当する出典を付す。
+
+## English
+
+Use the [API index](./api/v1/index.json) to discover files and valid integer district IDs. The [polling places](./api/v1/polling-places.json), [baseline](./api/v1/districts.json), [closure example](./api/v1/closure/5.json), [assumptions](./api/v1/assumptions.json) and [OpenAPI 3.1](./openapi.json) are static GET resources. Replace 5 with the ID of the facility to close. Each candidate is identified by `destinationId`. Compare the district's baseline with that candidate's `changed` and `transitions` at the same mode and minute threshold.
+
+Modes are walking only (`walk`) and walking with a direct Kotoden bus option (`bus_walk`). Choose 15, 20 or 30 minutes; 20 is the default. Results are estimates for residents aged 65+ using 2020 census data and a scheduled Sunday. `over` means strictly above the one-way threshold. `newOver` and `relieved` only cover people with modeled times in both scenarios. Report `uncalculated` separately and treat null as missing data. Include sources, evidence IDs and the data version when quoting results.
+
+The repository also includes a local stdio MCP server with `list_polling_places`, `district_access` and `simulate_closure`.
