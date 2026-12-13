@@ -17,7 +17,7 @@ const baseline = load('site/api/v1/districts.json');
 const read = load('site/api/v1/polling-places.json');
 const screens = load('submission/screens/check.json');
 assert.deepEqual(screens.dataVersion, data.dataVersion);
-assert.equal(screens.siteSha256, siteFingerprint(), '画面の検証記録を npm run screens で更新してください。');
+assert.equal(screens.siteSha256, siteFingerprint(), '画面の検証記録を npm run screens -- --check-only で更新してください。');
 const a = data.assumptions;
 const closed = load('site/api/v1/closure/5.json');
 const comparison = selectComparison(baseline, closed, 6, a.defaultThresholdMinutes, a.defaultMode);
@@ -148,6 +148,7 @@ const siteBytes = sizes('site').reduce((sum, bytes) => sum + bytes, 0);
 const processedBytes = sizes('data/processed').reduce((sum, bytes) => sum + bytes, 0);
 const facts = {
   title: '投票所まで何分',
+  description: '各比較は投票所を仮に1か所閉じた場合の試算です。どの投票所についても、高松市が閉鎖を計画・検討していることや、実際の閉鎖案を示すものではありません。',
   scope: { prefecture: '香川県', municipality: '高松市', municipalityCode: '37201', excludedDistrictId: 54 },
   dataVersion: data.dataVersion,
   counts: data.counts,
@@ -165,9 +166,9 @@ const facts = {
     newOver: comparison.newOver, city: comparison.city, district: comparison.district
   },
   headline_candidates: [
-    `${people(comparison.newOver)}。第${comparison.closedId}区から第${comparison.destinationId}区への変更で、両案の片道時間を出せた${a.minimumAge}歳以上のうち、新たに片道${comparison.thresholdMinutes}分を超える推計人数（徒歩＋直通バス）。`,
-    `${people(comparison.city.current.over)}。高松市全体の現状で、片道${comparison.thresholdMinutes}分を超える${a.minimumAge}歳以上の推計人数（徒歩＋直通バス）。`,
-    `${people(comparison.city.changed.over)}。第${comparison.closedId}区から第${comparison.destinationId}区への変更案で、高松市全体の片道${comparison.thresholdMinutes}分を超える${a.minimumAge}歳以上の推計人数（徒歩＋直通バス）。`
+    `推計${people(comparison.newOver)}。第${comparison.closedId}区の投票所を仮に閉じて第${comparison.destinationId}区へ移す場合に、両案で片道時間を出せた${a.minimumAge}歳以上のうち、新たに片道${comparison.thresholdMinutes}分を超える人数（徒歩＋直通バス）。`,
+    `推計${people(comparison.city.current.over)}。高松市全体の現状で、片道${comparison.thresholdMinutes}分を超える${a.minimumAge}歳以上の人数（徒歩＋直通バス）。`,
+    `推計${people(comparison.city.changed.over)}。第${comparison.closedId}区の投票所を仮に閉じて第${comparison.destinationId}区へ移す場合に、高松市全体で片道${comparison.thresholdMinutes}分を超える${a.minimumAge}歳以上の人数（徒歩＋直通バス）。`
   ],
   assumptions: a,
   feed: data.feed,

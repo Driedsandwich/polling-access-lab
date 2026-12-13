@@ -138,10 +138,10 @@ function render() {
   setNumber('hero-number', comparison.newOver);
   setNumber('current-over', city.current.over);
   setNumber('changed-over', city.changed.over);
-  get('new-label').textContent = `片道${limit}分を新たに超える人`;
-  get('comparison-caption').textContent = `片道${limit}分を超える人数`;
-  get('current-uncalculated').textContent = `全市で片道時間を出せなかった人 ${people(city.current.uncalculated)}`;
-  get('changed-uncalculated').textContent = `全市で片道時間を出せなかった人 ${people(city.changed.uncalculated)}`;
+  get('new-label').textContent = `片道${limit}分を新たに超える人数（推計）`;
+  get('comparison-caption').textContent = `片道${limit}分を超える人数（推計）`;
+  get('current-uncalculated').textContent = `全市の経路未算定 推計${people(city.current.uncalculated)}`;
+  get('changed-uncalculated').textContent = `全市の経路未算定 推計${people(city.changed.uncalculated)}`;
   get('hero-state').textContent = isApplied
     ? `適用中の案　第${comparison.closedId}区 → 第${comparison.destinationId}区`
     : '閉鎖案は未設定';
@@ -208,7 +208,7 @@ function render() {
   }
   rows.push(tableRow(`${isApplied ? '対象区' : '全市'}の経路未算定`, targetPeople(current.uncalculated), targetPeople(changed.uncalculated)));
   get('impact-body').replaceChildren(...rows);
-  get('population-note').textContent = `市全体で投票区に配分できた65歳以上は ${people(baseline.counts.estimatedPopulation)}（推計）。集計外の ${people(baseline.counts.populationOutsideEstimate)} は人口を投票区に配分できなかった人です。`;
+  get('population-note').textContent = `市全体で投票区に配分できた65歳以上は ${people(baseline.counts.estimatedPopulation)}（推計）。集計外の ${people(baseline.counts.populationOutsideEstimate)} は投票区に配分できなかった公表人口の残りです。`;
   const note = get('transition-note');
   note.hidden = !isApplied;
   if (isApplied) {
@@ -300,17 +300,6 @@ try {
   get('hero-population').textContent = `${a.populationYear}年国勢調査の小地域別${a.minimumAge}歳以上人口を投票区に配分した推計。`;
   get('allocation-note').textContent = `複数の投票区にまたがる${baseline.counts.splitAreas}の照合単位では、人口を該当する区に均等配分し、端数分の人数を区番号の小さい順に1人ずつ配ります。`;
   get('method-conditions').textContent = `徒歩は直線距離の${a.walkingDetourFactor}倍、時速${a.walkingSpeedKmh} km。バスの停留所まで片側徒歩${a.maxWalkToStopMinutes}分以内、会場滞在${a.visitMinutes}分を含め ${a.departureFrom}〜${a.returnBy} に往復できる最短の片道を採用します。日曜 ${a.serviceDate} の時刻表に合わせて家を出る想定です。基準ちょうどは基準以内です。`;
-  for (const source of baseline.sources) {
-    const line = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = source.page;
-    link.textContent = source.title;
-    const license = document.createElement('a');
-    license.href = source.license === 'CC BY 4.0' ? 'https://creativecommons.org/licenses/by/4.0/deed.ja' : source.termsUrl;
-    license.textContent = source.license;
-    line.append(link, '（', license, `） ${source.processing}`);
-    get('source-list').append(line);
-  }
   get('version').textContent = `収録版 ${baseline.dataVersion.retrievedOn} / ${baseline.dataVersion.sha256Prefix}。バスダイヤの有効期限 ${method.feed.end}。`;
   render();
 } catch (error) {

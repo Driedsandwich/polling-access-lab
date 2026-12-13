@@ -1,5 +1,6 @@
 {
   "title": "投票所まで何分",
+  "description": "各比較は投票所を仮に1か所閉じた場合の試算です。どの投票所についても、高松市が閉鎖を計画・検討していることや、実際の閉鎖案を示すものではありません。",
   "scope": {
     "prefecture": "香川県",
     "municipality": "高松市",
@@ -111,9 +112,9 @@
     }
   },
   "headline_candidates": [
-    "2,204人。第5区から第6区への変更で、両案の片道時間を出せた65歳以上のうち、新たに片道20分を超える推計人数（徒歩＋直通バス）。",
-    "53,075人。高松市全体の現状で、片道20分を超える65歳以上の推計人数（徒歩＋直通バス）。",
-    "55,279人。第5区から第6区への変更案で、高松市全体の片道20分を超える65歳以上の推計人数（徒歩＋直通バス）。"
+    "推計2,204人。第5区の投票所を仮に閉じて第6区へ移す場合に、両案で片道時間を出せた65歳以上のうち、新たに片道20分を超える人数（徒歩＋直通バス）。",
+    "推計53,075人。高松市全体の現状で、片道20分を超える65歳以上の人数（徒歩＋直通バス）。",
+    "推計55,279人。第5区の投票所を仮に閉じて第6区へ移す場合に、高松市全体で片道20分を超える65歳以上の人数（徒歩＋直通バス）。"
   ],
   "assumptions": {
     "populationYear": 2020,
@@ -167,16 +168,16 @@
       }
     },
     "tscErrors": 0,
-    "siteBytes": 1338113,
+    "siteBytes": 1340570,
     "processedBytes": 612372,
-    "siteAndProcessedBytes": 1950485,
+    "siteAndProcessedBytes": 1952942,
     "apiFiles": 74,
     "mcpTools": [
       "list_polling_places",
       "district_access",
       "simulate_closure"
     ],
-    "screenSiteSha256": "1e74fb9e9f239e89300ed923abc4e97d36e1e2b81c20857aec175b7688e1fd21",
+    "screenSiteSha256": "8ec2c4083827fc26b5c3ef443701e52428c5737a5bc5fe39b60b983f1936be9b",
     "browser": "Chromium 149.0.7827.55",
     "overflow390Px": 0,
     "minControlHeightPx": 44,
@@ -209,6 +210,6 @@
         "status": "unavailable"
       }
     ],
-    "browserChecks": 22
+    "browserChecks": 23
   }
 }

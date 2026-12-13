@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="高松市の投票所を閉じた場合の高齢者の移動時間を、徒歩とバスで比較します。">
+  <meta name="description" content="高松市の投票所を仮に1か所閉じた場合の移動時間を、徒歩と直通バスで試算します。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>投票所まで何分｜高松市</title>
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
@@ -19,12 +19,13 @@
   <main class="wrap">
     <div class="intro">
       <p class="location">香川県高松市 <span aria-hidden="true">/</span> <span id="scope">投票区</span></p>
-      <h1>投票所の閉鎖案を比べる</h1>
+      <h1>投票所を1か所閉じたら</h1>
+      <p class="quiet">投票所を仮に1か所閉じた場合の試算です。各比較は、高松市の実際の閉鎖案や閉鎖の計画・検討を示すものではありません。</p>
     </div>
 
     <section class="hero card" aria-labelledby="new-label">
       <div class="hero-metric" aria-live="polite">
-        <h2 id="new-label" tabindex="-1">片道の基準を新たに超える人</h2>
+        <h2 id="new-label" tabindex="-1">片道の基準を新たに超える人数（推計）</h2>
         <div class="hero-value">
           <div id="hero-number" class="hero-number">—</div>
           <p id="hero-state">データを読み込み中</p>
@@ -44,7 +45,7 @@
     <div class="workbench">
       <section class="results" aria-labelledby="comparison-title">
         <h2 class="comparison-title" id="comparison-title">高松市全体の比較</h2>
-        <p class="comparison-caption quiet" id="comparison-caption">片道の基準を超える人数</p>
+        <p class="comparison-caption quiet" id="comparison-caption">片道の基準を超える人数（推計）</p>
         <div class="comparison">
           <section class="map-card card" aria-labelledby="before-title">
             <h3 id="before-title">現状</h3>
@@ -130,7 +131,15 @@
         <p id="method-conditions"></p>
         <p>国勢調査の小地域の境界の重心を代表点にします。<span id="allocation-note"></span></p>
         <p>人口は居住者の推計です。道路や坂道、段差、バスの運賃、乗り換え、鉄道、船は計算対象外です。経路未算定には、徒歩で海を渡る必要がある場合や、条件に合う往復の経路がない場合が含まれます。</p>
-        <ul id="source-list"></ul>
+        <ul id="source-list">
+          <li><a href="https://opendata.smartcity-takamatsu.jp/ckan/dataset/polling_place_list">高松市「投票所一覧」</a>（<a href="https://opendata.smartcity-takamatsu.jp/odp/tos/">高松市オープンデータ利用規約・CC BY 4.0</a>）。施設名・座標を抽出、第63区を補正。</li>
+          <li><a href="https://opendata.smartcity-takamatsu.jp/ckan/dataset/library">高松市「図書館」</a>（<a href="https://opendata.smartcity-takamatsu.jp/odp/tos/">高松市オープンデータ利用規約・CC BY 4.0</a>）。第63区の座標に国分寺図書館の施設代表点を採用。</li>
+          <li><a href="https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/senkyo/oshirase/ichiran.files/202608itiran.pdf">高松市「投票区・投票所一覧表」PDF</a>（<a href="https://www.city.takamatsu.kagawa.jp/homepage/thissite.html">市公式サイトの著作権欄</a>）。区域欄を人口配分に使用。第63区の会場名を確認。</li>
+          <li><a href="https://www.e-stat.go.jp/stat-search/files?layout=dataset&amp;stat_infid=000032163635">総務省統計局「令和2年国勢調査 小地域集計 第3表」</a>（<a href="https://www.e-stat.go.jp/terms-of-use">e-Stat 利用規約</a>）。65歳以上人口を投票区別の推計に加工。</li>
+          <li><a href="https://www.e-stat.go.jp/help/data-definition-information/download">総務省統計局・統計GIS「令和2年国勢調査 町丁・字等別境界」</a>（<a href="https://www.e-stat.go.jp/terms-of-use">e-Stat 利用規約</a>）。高松市の小地域の面積重心を計算。</li>
+          <li><a href="https://www.kotoden.co.jp/publichtm/gtfs/index.html">ことでんバス株式会社「GTFS-JP」</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）。日曜ダイヤと停留所の位置を経路計算・地図表示に使用。</li>
+          <li><a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html">国土交通省「国土数値情報（行政区域データ）2026年版」</a>（<a href="https://nlftp.mlit.go.jp/ksj/other/agreement.html">CC_BY_4.0</a>）。高松市の行政界を描画用に簡略化。</li>
+        </ul>
         <p id="version"></p>
         <p><a href="./openapi.json">OpenAPI 3.1</a>　<a href="./llms.txt">AI 向けガイド</a></p>
       </div>

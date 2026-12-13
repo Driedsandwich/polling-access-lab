@@ -318,6 +318,20 @@ try {
   await notFound.locator('#closed:enabled').waitFor();
   await notFound.close();
 
+  const noScript = await browser.newContext({ ...viewSettings(sizes[390], true), javaScriptEnabled: false });
+  const staticPage = await noScript.newPage();
+  await staticPage.goto(url);
+  await staticPage.locator('#method summary').click();
+  const staticSources = staticPage.locator('#source-list li');
+  assert.equal(await staticSources.count(), baseline.sources.length);
+  for (const source of baseline.sources) {
+    const pageLink = source.id === 'district-pdf' ? source.url : source.page;
+    const row = staticSources.filter({ has: staticPage.locator(`a[href="${pageLink}"]`) });
+    assert.ok(await row.isVisible(), source.id);
+    assert.match(await row.innerText(), /CC[ _]BY[ _]4\.0|e-Stat 利用規約|市公式サイトの著作権欄/);
+  }
+  await noScript.close();
+
   const extraEngines = await Promise.all([webkit, firefox].map(checkExtraEngine));
   const results = {
     browser: `Chromium ${browser.version()}`, basePath: pagesPrefix,
@@ -328,7 +342,7 @@ try {
       'draft_and_applied_states', 'draft_conditions_update_applied_results', 'mobile_settings_link', 'reset', 'missing_population',
       'all_routes_uncalculated_before', 'all_routes_uncalculated_after', 'long_destination_text',
       'touch_target_size', 'settings_position', 'horizontal_overflow', 'three_results_in_first_view', 'contrast_ratios', 'not_found_return_link',
-      'no_javascript_errors', 'no_cookies', 'same_origin_get_only']
+      'sources_without_javascript', 'no_javascript_errors', 'no_cookies', 'same_origin_get_only']
   };
   assert.equal(siteFingerprint(), siteSha256, '検証中に site/ が変更されました。');
   await writeFile(new URL('check.json', directory), JSON.stringify(results, null, 2) + '\n');

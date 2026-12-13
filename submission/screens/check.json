@@ -5,7 +5,7 @@
     "retrievedOn": "2026-12-13",
     "sha256Prefix": "fb6939a34f37"
   },
-  "siteSha256": "1e74fb9e9f239e89300ed923abc4e97d36e1e2b81c20857aec175b7688e1fd21",
+  "siteSha256": "8ec2c4083827fc26b5c3ef443701e52428c5737a5bc5fe39b60b983f1936be9b",
   "scenario": {
     "closedId": 5,
     "destinationId": 6,
@@ -70,10 +70,10 @@
       "minimumControlWidthPx": 44,
       "settingsPosition": "below",
       "firstView": {
-        "primaryCountTopPx": 159,
-        "comparisonCountsTopPx": 479,
-        "mapsTopPx": 515,
-        "mapsBottomPx": 747
+        "primaryCountTopPx": 222,
+        "comparisonCountsTopPx": 542,
+        "mapsTopPx": 578,
+        "mapsBottomPx": 810
       }
     },
     {
@@ -89,10 +89,10 @@
       "minimumControlWidthPx": 44,
       "settingsPosition": "below",
       "firstView": {
-        "primaryCountTopPx": 159,
-        "comparisonCountsTopPx": 479,
-        "mapsTopPx": 515,
-        "mapsBottomPx": 747
+        "primaryCountTopPx": 222,
+        "comparisonCountsTopPx": 542,
+        "mapsTopPx": 578,
+        "mapsBottomPx": 810
       }
     },
     {
@@ -108,10 +108,10 @@
       "minimumControlWidthPx": 44,
       "settingsPosition": "below",
       "firstView": {
-        "primaryCountTopPx": 159,
-        "comparisonCountsTopPx": 500,
-        "mapsTopPx": 536,
-        "mapsBottomPx": 768
+        "primaryCountTopPx": 222,
+        "comparisonCountsTopPx": 563,
+        "mapsTopPx": 599,
+        "mapsBottomPx": 831
       }
     },
     {
@@ -127,10 +127,10 @@
       "minimumControlWidthPx": 44,
       "settingsPosition": "left",
       "firstView": {
-        "primaryCountTopPx": 187,
-        "comparisonCountsTopPx": 402,
-        "mapsTopPx": 452,
-        "mapsBottomPx": 796
+        "primaryCountTopPx": 208,
+        "comparisonCountsTopPx": 423,
+        "mapsTopPx": 473,
+        "mapsBottomPx": 817
       }
     },
     {
@@ -146,10 +146,10 @@
       "minimumControlWidthPx": 44,
       "settingsPosition": "left",
       "firstView": {
-        "primaryCountTopPx": 187,
-        "comparisonCountsTopPx": 423,
-        "mapsTopPx": 473,
-        "mapsBottomPx": 817
+        "primaryCountTopPx": 208,
+        "comparisonCountsTopPx": 444,
+        "mapsTopPx": 494,
+        "mapsBottomPx": 838
       }
     }
   ],
@@ -246,6 +246,7 @@
     "three_results_in_first_view",
     "contrast_ratios",
     "not_found_return_link",
+    "sources_without_javascript",
     "no_javascript_errors",
     "no_cookies",
     "same_origin_get_only"

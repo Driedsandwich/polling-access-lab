@@ -1,6 +1,6 @@
 # 投票所まで何分 | Polling Access Lab
 
-> 高松市の投票所を1か所閉じ、近い5か所から代替先を選ぶ試算。Estimates compare one polling-place closure at a time in Takamatsu, Kagawa, Japan.
+> 各比較は投票所を仮に1か所閉じた場合の試算です。どの投票所についても、高松市が閉鎖を計画・検討していることや、実際の閉鎖案を示すものではありません。
 
 公開サイト / Project homepage: https://driedsandwich.github.io/polling-access-lab/
 
@@ -16,6 +16,8 @@
 `walk` は徒歩のみ、`bus_walk` は徒歩とことでん直通バスを許す。基準は15、20、30分（既定20分）。ちょうど基準の時間は基準以内。基準超過の推計人口には `over`、新たに基準を超える人口には `newOver` を使う。前後の時間が出る人のうち、新たに超えた人が `newOver`、超過が解消された人が `relieved`。両者が既知なら比較可能な人口での純増は `newOver - relieved`。前後の全市値を比較する場合は未算定の変化も併記する。null は「データなし」。経路未算定は `uncalculated`。配分できなかった人口は `counts.populationOutsideEstimate`。回答には `dataVersion`、根拠の `evidenceIds` と該当する出典を付す。
 
 ## English
+
+Each comparison models a hypothetical closure of one polling place in Takamatsu. These scenarios do not represent actual closure proposals or indicate that the City of Takamatsu is planning or considering closures.
 
 Use the [API index](https://driedsandwich.github.io/polling-access-lab/api/v1/index.json) to discover files and valid integer district IDs. Resolve relative paths in the index against the index URL. The [polling places](https://driedsandwich.github.io/polling-access-lab/api/v1/polling-places.json), [baseline](https://driedsandwich.github.io/polling-access-lab/api/v1/districts.json), [closure example](https://driedsandwich.github.io/polling-access-lab/api/v1/closure/5.json), [assumptions](https://driedsandwich.github.io/polling-access-lab/api/v1/assumptions.json) and [OpenAPI 3.1](https://driedsandwich.github.io/polling-access-lab/openapi.json) are static GET resources. Replace 5 with the ID of the facility to close. Each candidate is identified by `destinationId`. Compare the district's baseline with that candidate's `changed` and `transitions` at the same mode and minute threshold.
 

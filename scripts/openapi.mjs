@@ -18,7 +18,7 @@ export function openApi(data) {
   const ids = data.places.map(p => p.id);
   return {
     openapi: '3.1.0',
-    info: { title: '投票所まで何分', version: '1.0.0', description: '高松市の65歳以上人口を投票区単位で集計した試算。静的JSONの読み取り専用API。null はデータなし。' },
+    info: { title: '投票所まで何分', version: '1.0.0', description: '各比較は投票所を仮に1か所閉じた場合の試算です。どの投票所についても、高松市が閉鎖を計画・検討していることや、実際の閉鎖案を示すものではありません。 高松市の65歳以上人口を投票区単位で推計します。静的JSONの読み取り専用APIです。null はデータなし。' },
     servers: [{ url: 'https://driedsandwich.github.io/polling-access-lab/api/v1' }, { url: './api/v1' }],
     'x-data-version': data.dataVersion,
     paths: {
@@ -27,7 +27,7 @@ export function openApi(data) {
       '/districts.json': { get: { operationId: 'districtAccess', summary: '現状の分布と基準超過人口', responses: response('Districts') } },
       '/closure/{districtId}.json': {
         get: {
-          operationId: 'simulateClosure', summary: '閉鎖する投票所と代替先5件の比較',
+          operationId: 'simulateClosure', summary: '投票所を仮に1か所閉じた場合の代替先5件の比較',
           parameters: [{ name: 'districtId', in: 'path', required: true, schema: ref('DistrictId') }],
           responses: { ...response('Closure'), '404': { description: '対象IDの静的ファイルがありません' } }
         }
