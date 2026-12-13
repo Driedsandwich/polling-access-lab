@@ -1,5 +1,5 @@
 {
-  "browser": "Chromium 159.0.8154.6",
+  "browser": "Chromium 149.0.7827.55",
   "basePath": "/polling-access-lab/",
   "dataVersion": {
     "retrievedOn": "2026-12-13",
@@ -24,7 +24,33 @@
       "viewportPx": 390,
       "scrollWidthPx": 390,
       "overflowPx": 0,
-      "minimumControlHeightPx": 44
+      "minimumControlHeightPx": 44,
+      "minimumControlWidthPx": 44,
+      "firstView": {
+        "primaryCountTopPx": 159,
+        "comparisonCountsTopPx": 479,
+        "mapsTopPx": 515,
+        "mapsBottomPx": 747
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": "draft",
+      "image": "390-draft.png",
+      "viewportPx": 390,
+      "scrollWidthPx": 390,
+      "overflowPx": 0,
+      "minimumControlHeightPx": 44,
+      "minimumControlWidthPx": 44,
+      "firstView": {
+        "primaryCountTopPx": 159,
+        "comparisonCountsTopPx": 479,
+        "mapsTopPx": 515,
+        "mapsBottomPx": 747
+      }
     },
     {
       "viewport": {
@@ -36,7 +62,14 @@
       "viewportPx": 390,
       "scrollWidthPx": 390,
       "overflowPx": 0,
-      "minimumControlHeightPx": 44
+      "minimumControlHeightPx": 44,
+      "minimumControlWidthPx": 44,
+      "firstView": {
+        "primaryCountTopPx": 159,
+        "comparisonCountsTopPx": 500,
+        "mapsTopPx": 536,
+        "mapsBottomPx": 768
+      }
     },
     {
       "viewport": {
@@ -48,7 +81,14 @@
       "viewportPx": 1440,
       "scrollWidthPx": 1440,
       "overflowPx": 0,
-      "minimumControlHeightPx": 44
+      "minimumControlHeightPx": 44,
+      "minimumControlWidthPx": 44,
+      "firstView": {
+        "primaryCountTopPx": 187,
+        "comparisonCountsTopPx": 402,
+        "mapsTopPx": 452,
+        "mapsBottomPx": 796
+      }
     },
     {
       "viewport": {
@@ -60,7 +100,50 @@
       "viewportPx": 1440,
       "scrollWidthPx": 1440,
       "overflowPx": 0,
-      "minimumControlHeightPx": 44
+      "minimumControlHeightPx": 44,
+      "minimumControlWidthPx": 44,
+      "firstView": {
+        "primaryCountTopPx": 187,
+        "comparisonCountsTopPx": 423,
+        "mapsTopPx": 473,
+        "mapsBottomPx": 817
+      }
+    }
+  ],
+  "contrastRatios": {
+    "mainText": 12.09,
+    "populationNote": 7.21,
+    "primaryCount": 6.08,
+    "selectBorder": 4.21,
+    "boundaryOnLand": 3.5,
+    "boundaryOnWater": 4
+  },
+  "platformFonts": {
+    "#new-label": [
+      ".SF NS",
+      "Hiragino Sans"
+    ],
+    "#changed-target": [
+      "Hiragino Sans",
+      ".SF NS"
+    ],
+    "#after-map svg text": [
+      "Hiragino Sans",
+      ".SF NS"
+    ],
+    "#hero-number": [
+      "Hiragino Sans",
+      ".SF NS"
+    ]
+  },
+  "extraEngines": [
+    {
+      "engine": "webkit",
+      "status": "unavailable"
+    },
+    {
+      "engine": "firefox",
+      "status": "unavailable"
     }
   ],
   "verified": [
@@ -69,10 +152,16 @@
     "selection_before_apply",
     "closure_comparison",
     "all_thresholds_and_modes",
+    "draft_and_applied_states",
+    "mobile_settings_link",
     "reset",
-    "missing_data",
-    "touch_target_height",
+    "missing_population",
+    "all_routes_uncalculated",
+    "touch_target_size",
     "horizontal_overflow",
+    "three_results_in_first_view",
+    "contrast_ratios",
+    "not_found_return_link",
     "no_javascript_errors",
     "no_cookies",
     "same_origin_get_only"

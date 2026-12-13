@@ -56,7 +56,7 @@ function setNumber(id, value) {
 }
 
 function renderMap(id, label, options) {
-  const width = 400, height = 270;
+  const width = 196, height = 260;
   get(id).innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(label)}">${mapMarkup(geography, places, { width, height, ...options })}</svg>`;
 }
 
@@ -96,6 +96,17 @@ function renderDistricts(limit, travelMode, comparison) {
   get('district-rows').replaceChildren(fragment);
 }
 
+function renderDraftState() {
+  const node = get('draft-state');
+  const pending = applied
+    ? Number(closed.value) !== applied.closure.closedId || Number(destination.value) !== applied.destinationId
+    : Boolean(closed.value);
+  node.dataset.pending = String(pending);
+  node.textContent = pending
+    ? '編集中。「変更案を比較」で結果に反映します。'
+    : applied ? '選んだ閉鎖案を適用中です。' : 'まず「閉鎖する投票所」を選びます。';
+}
+
 function render() {
   const limit = Number(threshold.value);
   const travelMode = mode.value;
@@ -107,14 +118,27 @@ function render() {
   setNumber('hero-number', comparison.newOver);
   setNumber('current-over', city.current.over);
   setNumber('changed-over', city.changed.over);
-  get('current-uncalculated').textContent = `経路未算定 ${people(city.current.uncalculated)}`;
-  get('changed-uncalculated').textContent = `経路未算定 ${people(city.changed.uncalculated)}`;
+  get('new-label').textContent = `片道${limit}分を新たに超える人`;
+  get('comparison-caption').textContent = `片道${limit}分を超える人数`;
+  get('current-uncalculated').textContent = `全市で片道時間を出せなかった人 ${people(city.current.uncalculated)}`;
+  get('changed-uncalculated').textContent = `全市で片道時間を出せなかった人 ${people(city.changed.uncalculated)}`;
   get('hero-state').textContent = isApplied
-    ? `第${comparison.closedId}区 → 第${comparison.destinationId}区の投票所 ／ ${modeNames[travelMode]}・${limit}分超`
-    : `閉鎖案は未設定 ／ ${modeNames[travelMode]}・${limit}分超`;
-  get('hero-condition').textContent = `試算（車なし・徒歩 ${a.walkingSpeedKmh} km/h・片道基準 ${limit} 分）`;
-  get('current-target').textContent = isApplied ? place(comparison.closedId) : '現行の投票所';
-  get('changed-target').textContent = isApplied ? place(comparison.destinationId) : '閉鎖案は未設定';
+    ? `適用中の案　第${comparison.closedId}区 → 第${comparison.destinationId}区`
+    : '閉鎖案は未設定';
+  const heroTransition = get('hero-transition');
+  heroTransition.hidden = !isApplied;
+  heroTransition.textContent = isApplied ? `基準以内に戻る人 ${people(district.transition.relieved)}` : '';
+  get('hero-condition').replaceChildren(...[
+    `車なし・${modeNames[travelMode]}（歩く速さ ${a.walkingSpeedKmh} km/h）`,
+    `片道の基準 ${limit}分`,
+    `試算の日曜　${a.departureFrom}以降に出発・${a.returnBy}までに帰宅`
+  ].map(condition => {
+    const item = document.createElement('li');
+    item.textContent = condition;
+    return item;
+  }));
+  get('current-target').textContent = isApplied ? `閉鎖対象　${place(comparison.closedId)}` : '現行の投票所';
+  get('changed-target').textContent = isApplied ? `代替先　${place(comparison.destinationId)}` : '未設定のため現状と同じ';
   const mapKey = `${comparison.closedId}/${comparison.destinationId}`;
   if (mapKey !== lastMap) {
     renderMap('before-map', isApplied ? `現状の地図。第${comparison.closedId}区の投票所を強調` : '現状の高松市の投票所の位置', {
@@ -127,29 +151,36 @@ function render() {
   }
 
   get('impact-district').textContent = isApplied ? `第${comparison.closedId}投票区` : '高松市全体';
-  get('impact-note').textContent = isApplied
-    ? `計上した65歳以上人口 ${people(district.estimatedPopulation)}（推計）`
-    : '閉鎖案を設定すると、対象の投票区の変化を表示します。';
+  let impactNote = '閉鎖案を適用すると、対象の投票区の変化を表示します。';
+  if (isApplied) {
+    impactNote = district.estimatedPopulation === null
+      ? 'この投票区では65歳以上人口を配分できず、推計人数はデータなしです。'
+      : `対象区に配分した65歳以上 ${people(district.estimatedPopulation)}（推計）。`;
+    if (district.estimatedPopulation !== null && district.estimatedPopulation === district.current.uncalculated) {
+      impactNote += ' 現状は対象区の全員の経路が未算定です。';
+    }
+  }
+  get('impact-note').textContent = impactNote;
   const current = district?.current ?? city.current;
   const changed = district?.changed ?? city.changed;
   const rows = [tableRow(`片道 ${limit} 分超（推計）`, people(current.over), people(changed.over))];
   if (isApplied) {
     rows.push(tableRow('片道時間の中央値', minutes(current.distribution.medianMinutes), minutes(changed.distribution.medianMinutes)));
-    rows.push(tableRow('片道時間の90パーセンタイル', minutes(current.distribution.p90Minutes), minutes(changed.distribution.p90Minutes)));
+    rows.push(tableRow('片道時間\n（9割が収まる時間）', minutes(current.distribution.p90Minutes), minutes(changed.distribution.p90Minutes)));
   }
-  rows.push(tableRow('経路未算定の人口', people(current.uncalculated), people(changed.uncalculated)));
+  rows.push(tableRow(`${isApplied ? '対象区' : '全市'}の経路未算定`, people(current.uncalculated), people(changed.uncalculated)));
   get('impact-body').replaceChildren(...rows);
-  get('population-note').textContent = `市全体で投票区に配分できた65歳以上は ${people(baseline.counts.estimatedPopulation)}（推計）。集計外 ${people(baseline.counts.populationOutsideEstimate)}。`;
+  get('population-note').textContent = `市全体で投票区に配分できた65歳以上は ${people(baseline.counts.estimatedPopulation)}（推計）。集計外の ${people(baseline.counts.populationOutsideEstimate)} は人口を投票区に配分できなかった人です。`;
   const note = get('transition-note');
   note.hidden = !isApplied;
   if (isApplied) {
     note.textContent = [
-      `基準超過を解消 ${people(district.transition.relieved)}`,
-      `新たに経路未算定 ${people(district.transition.newlyUncalculated)}`,
-      `両案で算定 ${people(district.transition.comparable)}`,
+      `対象区で新たに経路未算定 ${people(district.transition.newlyUncalculated)}`,
+      `両案で片道時間を出せた人 ${people(district.transition.comparable)}`,
       district.unmatchedAreaRows ? '対応を確認できない区域あり' : ''
     ].filter(Boolean).join(' ／ ');
   }
+  renderDraftState();
   renderDistricts(limit, travelMode, comparison);
 }
 
@@ -162,6 +193,8 @@ closed.addEventListener('change', async () => {
   addOption(destination, '', id ? '候補を読み込み中…' : '先に閉鎖する投票所を選ぶ');
   destination.disabled = true;
   apply.disabled = true;
+  reset.disabled = !id && !applied;
+  renderDraftState();
   if (!id) return;
   try {
     const data = closureCache.get(id) ?? await readJson(`../api/v1/closure/${id}.json`);
@@ -177,7 +210,6 @@ closed.addEventListener('change', async () => {
       addOption(destination, String(option.destinationId), `${place(option.destinationId)}（${option.distanceKm.toFixed(2)} km）`);
     }
     destination.disabled = false;
-    reset.disabled = false;
   } catch (error) {
     if (currentRequest === requestId) {
       destination.options[0].textContent = '候補のデータなし';
@@ -186,11 +218,15 @@ closed.addEventListener('change', async () => {
   }
 });
 
-destination.addEventListener('change', () => { apply.disabled = !draft || !destination.value; });
+destination.addEventListener('change', () => {
+  apply.disabled = !draft || !destination.value;
+  renderDraftState();
+});
 apply.addEventListener('click', () => {
   if (!draft || !destination.value) return;
   applied = { closure: draft, destinationId: Number(destination.value) };
   render();
+  get('new-label').focus();
 });
 reset.addEventListener('click', () => {
   applied = null;
@@ -227,7 +263,9 @@ try {
   mode.value = a.defaultMode;
   threshold.value = String(a.defaultThresholdMinutes);
   get('scope').textContent = `${count(places.length)}投票区`;
-  get('control-note').textContent = `車なし・徒歩 ${a.walkingSpeedKmh} km/h。日曜 ${a.departureFrom}〜${a.returnBy} に往復。`;
+  get('candidate-note').textContent = `閉鎖する投票所から直線距離が近い${a.candidateCount}か所`;
+  get('hero-population').textContent = `${a.populationYear}年国勢調査の小地域別${a.minimumAge}歳以上人口を投票区に配分した推計。`;
+  get('allocation-note').textContent = `複数の投票区にまたがる${baseline.counts.splitAreas}の照合単位では、人口を該当する区に均等配分し、端数分の人数を区番号の小さい順に1人ずつ配ります。`;
   get('method-conditions').textContent = `徒歩は直線距離の${a.walkingDetourFactor}倍、時速${a.walkingSpeedKmh} km。バスの停留所まで片側徒歩${a.maxWalkToStopMinutes}分以内、会場滞在${a.visitMinutes}分を含め ${a.departureFrom}〜${a.returnBy} に往復できる最短の片道を採用します。日曜 ${a.serviceDate} の時刻表に合わせて家を出る想定です。基準ちょうどは基準以内です。`;
   for (const source of baseline.sources) {
     const line = document.createElement('li');

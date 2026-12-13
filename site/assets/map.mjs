@@ -32,18 +32,35 @@ export function mapMarkup({ boundary, stops }, places, {
   const scaleX = width - 17 - Number(scaleLength);
   const scaleY = height - 15;
 
+  const annotations = [
+    ...(selected ? [{ place: selected, symbol: '○', ink: '#10596e' }] : []),
+    ...(closed ? [{ place: closed, symbol: '×', ink: '#243d4b' }] : [])
+  ].sort((a, b) => a.place.longitude - b.place.longitude);
+  const callouts = annotations.map(({ place, symbol, ink }, index) => {
+    const [x, y] = point(placePoint(place));
+    const left = annotations.length > 1 ? index === 0 : x > width / 2;
+    const boxWidth = 52;
+    const boxX = left ? 5 : width - boxWidth - 5;
+    const boxY = Math.max(6, Math.min(y - 22, height - 42));
+    const anchorX = left ? boxX + boxWidth : boxX;
+    const anchorY = boxY + 11;
+    const leader = `M${x},${y}L${anchorX},${anchorY}`;
+    return [
+      `<path d="${leader}" stroke="#fff" stroke-width="3.5" fill="none"/>`,
+      `<path d="${leader}" stroke="${ink}" stroke-width="1.3" fill="none"/>`,
+      `<circle cx="${x}" cy="${y}" r="2" fill="${ink}" stroke="#fff" stroke-width="0.8"/>`,
+      `<rect x="${boxX}" y="${boxY}" width="${boxWidth}" height="22" rx="4" fill="#fff" stroke="${ink}" stroke-width="1.4"/>`,
+      `<text x="${boxX + boxWidth / 2}" y="${boxY + 16}" text-anchor="middle" fill="${ink}" font-size="14" font-weight="700">${symbol} ${place.id}区</text>`
+    ].join('');
+  }).join('');
+
   return [
     `<rect width="${width}" height="${height}" fill="#eef6fa"/>`,
-    `<path d="${paths}" fill="#d8e9ed" fill-rule="evenodd" stroke="#91b2bf" stroke-width="0.75"/>`,
-    showStops ? stops.map(p => circle(p, 1.6, 'fill="#8296a9" opacity=".68"')).join('') : '',
-    others.map(p => circle(placePoint(p), 2.6, 'fill="#286d82" stroke="#fff" stroke-width="0.65"')).join(''),
-    selected ? circle(placePoint(selected), 7, 'fill="#fff" stroke="#10596e" stroke-width="2"') +
-      circle(placePoint(selected), 3.3, 'fill="#10596e"') : '',
-    closed ? (() => {
-      const [x, y] = point(placePoint(closed));
-      return `<path d="M${x-5},${y-5}l10,10m0,-10l-10,10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M${x-5},${y-5}l10,10m0,-10l-10,10" fill="none" stroke="#243d4b" stroke-width="2.8" stroke-linecap="round"/>`;
-    })() : '',
-    `<path d="M21 34v-11m-4 4l4-4 4 4" fill="none" stroke="#345766" stroke-width="1.3"/><text x="21" y="19" text-anchor="middle" fill="#345766" font-size="11">N</text>`,
-    `<path d="M${scaleX},${scaleY - 3}v3h${scaleLength}v-3" fill="none" stroke="#345766" stroke-width="1.35"/><text x="${width - 17}" y="${scaleY - 5}" text-anchor="end" fill="#345766" font-size="10">5 km</text>`
+    `<path d="${paths}" fill="#d8e9ed" fill-rule="evenodd" stroke="#627d87" stroke-width="1.15"/>`,
+    showStops ? stops.map(p => circle(p, 1.6, 'fill="#4b606c"')).join('') : '',
+    others.map(p => circle(placePoint(p), 2.55, 'fill="#286d82" stroke="#fff" stroke-width="0.7"')).join(''),
+    callouts,
+    `<path d="M17 ${height - 12}v-12m-4 4l4-4 4 4" fill="none" stroke="#345766" stroke-width="1.5"/><text x="17" y="${height - 27}" text-anchor="middle" fill="#345766" font-size="14">北</text>`,
+    `<path d="M${scaleX},${scaleY - 3}v3h${scaleLength}v-3" fill="none" stroke="#345766" stroke-width="1.5"/><text x="${width - 17}" y="${scaleY - 5}" text-anchor="end" fill="#345766" font-size="14">5 km</text>`
   ].join('');
 }

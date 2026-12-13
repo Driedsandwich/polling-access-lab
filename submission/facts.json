@@ -110,6 +110,11 @@
       }
     }
   },
+  "headline_candidates": [
+    "2,204人。第5区から第6区への変更で、両案の片道時間を出せた65歳以上のうち、新たに片道20分を超える推計人数（徒歩＋直通バス）。",
+    "53,075人。高松市全体の現状で、片道20分を超える65歳以上の推計人数（徒歩＋直通バス）。",
+    "55,279人。第5区から第6区への変更案で、高松市全体の片道20分を超える65歳以上の推計人数（徒歩＋直通バス）。"
+  ],
   "assumptions": {
     "populationYear": 2020,
     "minimumAge": 65,
@@ -153,21 +158,44 @@
     "end": "2027-03-31"
   },
   "verification": {
-    "testsTotal": 56,
-    "testsPassed": 56,
+    "testsTotal": 58,
+    "testsPassed": 58,
+    "testSuites": {
+      "standard": {
+        "total": 56,
+        "passed": 56
+      },
+      "igaIntegration": {
+        "total": 2,
+        "passed": 2
+      }
+    },
     "tscErrors": 0,
-    "siteBytes": 1328684,
+    "siteBytes": 1333222,
     "processedBytes": 612372,
-    "siteAndProcessedBytes": 1941056,
+    "siteAndProcessedBytes": 1945594,
     "apiFiles": 74,
     "mcpTools": [
       "list_polling_places",
       "district_access",
       "simulate_closure"
     ],
-    "browser": "Chromium 159.0.8154.6",
+    "browser": "Chromium 149.0.7827.55",
     "overflow390Px": 0,
     "minControlHeightPx": 44,
-    "browserChecks": 12
+    "minControlWidthPx": 44,
+    "extraEngines": [
+      {
+        "engine": "webkit",
+        "status": "measured",
+        "version": "26.5",
+        "overflow390Px": 0
+      },
+      {
+        "engine": "firefox",
+        "status": "unavailable"
+      }
+    ],
+    "browserChecks": 18
   }
 }

@@ -5,3 +5,5 @@ packages/transit-core/dist/
 packages/transit-core/data/
 
 .npmrc
+
+/packages/transit-core/test/integration/output/

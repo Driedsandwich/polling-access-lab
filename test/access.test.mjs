@@ -120,10 +120,12 @@ describe('公開 API と画面の共通関数', () => {
     expect(() => selectComparison(baseline, {...closure, dataVersion: {sha256Prefix: 'older'}}, 6, 20, 'bus_walk')).toThrow();
   });
 
-  test('相対URL・GETのみの OpenAPI 3.1 と公開ディレクトリのデータ境界', () => {
+  test('公開URL・ローカル用の相対URL・GETのみの OpenAPI 3.1 と公開ディレクトリのデータ境界', () => {
     const spec = json('site/openapi.json');
     expect(spec.openapi).toBe('3.1.0');
-    expect(spec.servers[0].url).toBe('./api/v1');
+    expect(spec.servers.map(server => server.url)).toEqual([
+      'https://driedsandwich.github.io/polling-access-lab/api/v1', './api/v1'
+    ]);
     for (const item of Object.values(spec.paths)) expect(Object.keys(item)).toEqual(['get']);
     const files = ['site', 'data/processed'].flatMap(path => fileUrls(new URL('../' + path + '/', import.meta.url)));
     expect(files.reduce((total, path) => total + statSync(path).size, 0)).toBeLessThan(20_000_000);

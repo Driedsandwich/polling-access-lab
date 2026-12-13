@@ -19,7 +19,7 @@ export function openApi(data) {
   return {
     openapi: '3.1.0',
     info: { title: '投票所まで何分', version: '1.0.0', description: '高松市の65歳以上人口を投票区単位で集計した試算。静的JSONの読み取り専用API。null はデータなし。' },
-    servers: [{ url: './api/v1' }],
+    servers: [{ url: 'https://driedsandwich.github.io/polling-access-lab/api/v1' }, { url: './api/v1' }],
     'x-data-version': data.dataVersion,
     paths: {
       '/index.json': { get: { operationId: 'listEndpoints', summary: 'エンドポイント一覧と有効な投票区ID', responses: response('Index') } },

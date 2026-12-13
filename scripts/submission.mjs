@@ -21,7 +21,7 @@ const comparison = selectComparison(baseline, closed, 6, a.defaultThresholdMinut
 const figurePath = 'submission/figures/';
 mkdirSync(new URL(figurePath, root), { recursive: true });
 
-const color = { ink: '#17313b', muted: '#4f666f', teal: '#12677a', bg: '#f1f6f8', line: '#cddce1' };
+const color = { ink: '#20343b', muted: '#425b64', teal: '#176b80', bg: '#f5f7f8', line: '#cbd9de' };
 const nfmt = new Intl.NumberFormat('ja-JP');
 const format = number => number === null ? 'データなし' : nfmt.format(number);
 const numberUnit = (number, unit) => number === null ? format(number) : format(number) + unit;
@@ -32,13 +32,13 @@ const rect = (x, y, w, h, fill, radius = 0, stroke = 'none') =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}" fill="${fill}" stroke="${stroke}"/>`;
 const group = (x, y, content) => `<g transform="translate(${x},${y})">${content}</g>`;
 const svg = (label, width, height, content) => `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title" lang="ja" xml:lang="ja">
 <title id="title">${escapeXml(label)}</title>
 <g font-family="system-ui, Noto Sans CJK JP, sans-serif">${rect(0, 0, width, height, color.bg)}${content}</g>
 </svg>
 `;
 const version = `データ版 ${data.dataVersion.retrievedOn} / ${data.dataVersion.sha256Prefix}`;
-const method = `65歳以上・徒歩＋直通バス・片道${a.defaultThresholdMinutes}分超・日曜 ${a.departureFrom}〜${a.returnBy} に往復`;
+const method = `65歳以上・徒歩＋直通バス・片道${a.defaultThresholdMinutes}分超・日曜の試算 ${a.departureFrom}以降出発・${a.returnBy}までに帰宅`;
 const attribution = '出典　高松市、ことでんバス、総務省統計局（e-Stat）、国土交通省（国土数値情報）';
 
 function comparisonPanel(x, label, state, placeId, active) {
@@ -46,27 +46,29 @@ function comparisonPanel(x, label, state, placeId, active) {
   const counts = comparison.city[state];
   const district = comparison.district[state];
   return [
-    rect(x, 163, 432, 417, '#fff', 12, color.line),
-    rect(x + 1, 164, 430, 35, active ? color.teal : '#e3eff3', 5),
-    text(x + 14, 188, label, 18, active ? '#fff' : color.ink, 700),
-    text(x + 14, 222, `第${place.id}区　${place.name}`, 17, color.ink, 700),
-    text(x + 14, 250, '高松市全体の基準超過', 13, color.muted),
-    text(x + 14, 293, people(counts.over), 40, color.teal, 750),
-    group(x + 1, 307, mapMarkup(map, read.pollingPlaces, { focusId: placeId, closedId: active ? comparison.closedId : null, width: 430, height: 202 })),
-    text(x + 14, 534, `第${comparison.closedId}投票区　基準超過 ${people(district.over)}`, 16, color.ink, 700),
-    text(x + 14, 559, `中央値 ${numberUnit(district.distribution.medianMinutes, '分')} ／ 経路未算定 ${people(district.uncalculated)}`, 14, color.muted)
+    rect(x, 178, 432, 444, '#fff', 8, color.line),
+    text(x + 216, 206, label, 19, color.ink, 700, 'middle'),
+    text(x + 216, 226, `高松市全体・片道${a.defaultThresholdMinutes}分超`, 14, color.muted, 400, 'middle'),
+    text(x + 216, 266, people(counts.over), 38, color.teal, 750, 'middle'),
+    rect(x + 1, 276, 430, 253, '#eef6fa'),
+    group(x + 119, 276, mapMarkup(map, read.pollingPlaces, { focusId: placeId, closedId: active ? comparison.closedId : null, width: 194, height: 253 })),
+    text(x + 14, 553, `${active ? '代替先' : '閉鎖対象'}　第${place.id}区 ${place.name}`, 16, color.ink, 700),
+    text(x + 14, 579, `第${comparison.closedId}投票区　片道${a.defaultThresholdMinutes}分超 ${people(district.over)}`, 16, color.ink),
+    text(x + 14, 604, `片道時間の中央値 ${numberUnit(district.distribution.medianMinutes, '分')} ／ 対象区の経路未算定 ${people(district.uncalculated)}`, 14, color.muted)
   ].join('');
 }
-put(figurePath + 'comparison.svg', svg('投票所を閉じる案の左右比較', 956, 640, [
+put(figurePath + 'comparison.svg', svg('投票所を閉じる案の左右比較', 956, 728, [
   text(38, 40, '投票所まで何分　現状と変更案', 26, color.ink, 700),
-  text(38, 65, `第${comparison.closedId}区から第${comparison.destinationId}区の投票所へ　${method}`, 14, color.muted),
-  rect(38, 80, 880, 65, color.teal, 10),
-  text(54, 119, '新たに基準を超える人口', 20, '#fff', 700),
-  text(900, 125, people(comparison.newOver), 40, '#fff', 750, 'end'),
+  text(38, 66, `第${comparison.closedId}区から第${comparison.destinationId}区の投票所へ　${method}`, 14, color.muted),
+  rect(38, 80, 880, 84, '#fff', 8, color.line),
+  text(478, 115, `片道${a.defaultThresholdMinutes}分を新たに超える人　${people(comparison.newOver)}`, 25, color.teal, 750, 'middle'),
+  text(478, 143, `両案で片道時間を出せた人のうち、基準以内から基準超えに変わる人。基準以内に戻る人 ${people(comparison.district.transition.relieved)}`, 14, color.muted, 400, 'middle'),
   comparisonPanel(38, '現状', 'current', comparison.closedId, false),
   comparisonPanel(486, '変更案', 'changed', comparison.destinationId, true),
-  text(38, 608, attribution, 13, color.muted),
-  text(38, 627, version + ' ／ 試算（車なし・歩く速さ・時間の上限を仮定）', 12, color.muted)
+  text(38, 646, '投票所の位置図　○ 現状の閉鎖対象・変更案の代替先　× 変更案で閉鎖', 14, color.ink),
+  text(38, 669, `${a.populationYear}年国勢調査の小地域別${a.minimumAge}歳以上人口を投票区に配分した推計`, 14, color.muted),
+  text(38, 692, attribution, 13, color.muted),
+  text(38, 713, version + ` ／ 車なし・歩く速さ ${a.walkingSpeedKmh} km/h`, 13, color.muted)
 ].join('')));
 
 function districtBars() {
@@ -91,8 +93,8 @@ function districtBars() {
       const y = firstY + i * step;
       const width = row.over === null ? 0 : row.over * ratio;
       return [
-        text(left + 65, y, `第${row.id}区`, 13, color.ink, 600, 'end'),
-        width > 0 ? rect(x, y - 9, width, 10, row.id === comparison.closedId ? '#0d5064' : '#438c9d', 2) : '',
+        text(left + 65, y, `${row.id === comparison.closedId ? '● ' : ''}第${row.id}区`, 13, color.ink, 600, 'end'),
+        width > 0 ? rect(x, y - 9, width, 10, row.id === comparison.closedId ? '#0d5064' : '#397e8f', 2) : '',
         text(x + width + 6, y, format(row.over), 12, color.muted, 550)
       ].join('');
     });
@@ -100,7 +102,7 @@ function districtBars() {
   };
   return svg('投票区別の基準を超える65歳以上人口', 1060, 904, [
     text(28, 39, '投票区ごとの基準超過人口（現状）', 26, color.ink, 700),
-    text(28, 64, method + ' ／ 人口は推計・単位は人', 14, color.muted),
+    text(28, 64, method + ' ／ 人口は推計・単位は人　● 比較図の閉鎖対象', 14, color.muted),
     col(cols[0], 27),
     col(cols[1], 546),
     text(28, 861, `経路未算定 ${people(baseline.city[a.defaultMode][a.defaultThresholdMinutes].uncalculated)} ／ 人口の配分対象外 ${people(data.counts.populationOutsideEstimate)}`, 13, color.muted),
@@ -113,15 +115,20 @@ put(figurePath + 'polling-places-and-stops.svg', svg('高松市の投票所と�
   text(30, 38, '高松市の投票所とことでんバス停留所', 25, color.ink, 700),
   text(30, 66, '施設・停留所・行政界の位置', 15, color.muted),
   group(30, 85, mapMarkup(map, read.pollingPlaces, { width: 730, height: 532, showStops: true })),
-  '<circle cx="38" cy="639" r="4.5" fill="#286d82" stroke="#fff"/><circle cx="210" cy="639" r="3" fill="#8296a9"/>',
+  '<circle cx="38" cy="639" r="4.5" fill="#286d82" stroke="#fff"/><circle cx="210" cy="639" r="3" fill="#4b606c"/>',
   text(51, 645, `投票所 ${format(read.pollingPlaces.length)}か所`, 15),
   text(223, 645, `停留所 ${format(map.stops.length)}点（乗り場別）`, 15),
   text(30, 671, '出典　高松市オープンデータ・ことでんバス（CC BY 4.0）・国土交通省「国土数値情報」', 13, color.muted),
   text(30, 691, version, 12, color.muted)
 ].join('')));
 
-const report = load('.cache/test-results.json');
-assert.equal(report.numTotalTests, report.numPassedTests);
+const reports = { standard: load('.cache/test-results.json') };
+if (process.argv.includes('--include-iga')) reports.igaIntegration = load('.cache/test-iga-results.json');
+const testSuites = Object.fromEntries(Object.entries(reports).map(([name, report]) => {
+  assert.ok(report.numTotalTests > 0);
+  assert.equal(report.numTotalTests, report.numPassedTests);
+  return [name, { total: report.numTotalTests, passed: report.numPassedTests }];
+}));
 execFileSync(process.execPath, [fileURLToPath(new URL('node_modules/typescript/bin/tsc', root)), '--noEmit'], { cwd: root });
 const sizes = path => fileUrls(new URL(path + '/', root)).map(file => statSync(file).size);
 const client = new Client({ name: 'polling-access-lab-submission', version: '1.0.0' });
@@ -153,14 +160,23 @@ const facts = {
     mode: comparison.mode, thresholdMinutes: comparison.thresholdMinutes,
     newOver: comparison.newOver, city: comparison.city, district: comparison.district
   },
+  headline_candidates: [
+    `${people(comparison.newOver)}。第${comparison.closedId}区から第${comparison.destinationId}区への変更で、両案の片道時間を出せた${a.minimumAge}歳以上のうち、新たに片道${comparison.thresholdMinutes}分を超える推計人数（徒歩＋直通バス）。`,
+    `${people(comparison.city.current.over)}。高松市全体の現状で、片道${comparison.thresholdMinutes}分を超える${a.minimumAge}歳以上の推計人数（徒歩＋直通バス）。`,
+    `${people(comparison.city.changed.over)}。第${comparison.closedId}区から第${comparison.destinationId}区への変更案で、高松市全体の片道${comparison.thresholdMinutes}分を超える${a.minimumAge}歳以上の推計人数（徒歩＋直通バス）。`
+  ],
   assumptions: a,
   feed: data.feed,
   verification: {
-    testsTotal: report.numTotalTests, testsPassed: report.numPassedTests, tscErrors: 0,
+    testsTotal: Object.values(testSuites).reduce((total, suite) => total + suite.total, 0),
+    testsPassed: Object.values(testSuites).reduce((total, suite) => total + suite.passed, 0),
+    testSuites, tscErrors: 0,
     siteBytes, processedBytes, siteAndProcessedBytes: siteBytes + processedBytes,
     apiFiles: sizes('site/api/v1').length, mcpTools: tools,
     browser: screens.browser, overflow390Px: screens.overflow390Px,
     minControlHeightPx: Math.min(...screens.screenshots.map(result => result.minimumControlHeightPx)),
+    minControlWidthPx: Math.min(...screens.screenshots.map(result => result.minimumControlWidthPx)),
+    extraEngines: screens.extraEngines.map(({ engine, status, version, overflow390Px }) => ({ engine, status, version, overflow390Px })),
     browserChecks: screens.verified.length
   }
 };

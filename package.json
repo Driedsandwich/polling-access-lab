@@ -15,7 +15,7 @@
     "test": "npm run build:core && vitest run --reporter=default --reporter=json --outputFile=.cache/test-results.json",
     "screens": "node scripts/screens.mjs",
     "submission": "npm test && node scripts/submission.mjs",
-    "test:iga": "vitest run --root packages/transit-core test/integration"
+    "test:iga": "vitest run --mode iga --reporter=default --reporter=json --outputFile=.cache/test-iga-results.json"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

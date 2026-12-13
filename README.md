@@ -6,7 +6,9 @@
 
 ## 画面を開く
 
-静的 HTTP サーバーで `site/` を配信します。ローカルではリポジトリで `node scripts/serve.mjs` を実行し、表示された URL を開きます。GitHub Pages などでは `site/` の中身を配信ルートへ置けば、プロジェクトの下の階層でも相対パスで読み込めます。審査用の公開期間は2027年2月21日までを想定しています。本応募フォームの実行サイト条件は依頼に記載の文言に従いました。フォーム原文は一般公開ページでは未確認。公開募集要領には「作品本応募：2026年12月27日(日) 23:59 まで」とあります。[募集要領](https://urbandata-challenge.jp/udc2026_entry)・[本応募方法の告知](https://urbandata-challenge.jp/news/2026apply)
+公開先は [投票所まで何分](https://driedsandwich.github.io/polling-access-lab/) です。GitHub の **Settings → Pages → Source** で **GitHub Actions** を選ぶと、`main` への push または Actions の手動実行で `site/` を配信します。[GitHub Pages の公開元設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+ローカルではリポジトリで `node scripts/serve.mjs` を実行し、表示された URL を開きます。審査用の公開期間は2027年2月21日までを想定しています。本応募フォームの実行サイト条件は依頼に記載の文言に従いました。フォーム原文は一般公開ページでは未確認。公開募集要領には「作品本応募：2026年12月27日(日) 23:59 まで」とあります。[募集要領](https://urbandata-challenge.jp/udc2026_entry)・[本応募方法の告知](https://urbandata-challenge.jp/news/2026apply)
 
 1. 「閉鎖する投票所」を指定します。
 2. 直線距離が近い5候補から代替先を選び、「変更案を比較」を押します。
@@ -24,7 +26,7 @@
 
 ## 読み取り API と MCP
 
-`site/api/v1/index.json` が入口です。投票所は `polling-places.json`、現状は `districts.json`、閉鎖案は `closure/<投票区ID>.json`、計算条件は `assumptions.json`。条件は JSON の `walk` または `bus_walk` と、`15`・`20`・`30` のキーで選択できます。API の全応答に収録版、出典、条件、根拠 ID が入ります。[OpenAPI 3.1](site/openapi.json)・[AI 向けの利用案内](site/llms.txt)
+[公開 API の入口](https://driedsandwich.github.io/polling-access-lab/api/v1/index.json) の相対パスは、索引ファイルの URL を基準に解決します。投票所は `polling-places.json`、現状は `districts.json`、閉鎖案は `closure/<投票区ID>.json`、計算条件は `assumptions.json`。条件は JSON の `walk` または `bus_walk` と、`15`・`20`・`30` のキーで選択できます。API の全応答に収録版、出典、条件、根拠 ID が入ります。[OpenAPI 3.1](https://driedsandwich.github.io/polling-access-lab/openapi.json)・[AI 向けの利用案内](https://driedsandwich.github.io/polling-access-lab/llms.txt)
 
 MCP は `node mcp/server.mjs` で起動し、同梱データを読み、画面・API と同じ関数を使います。接続方法と呼び出し項目は [MCP の説明](mcp/README.md) を参照してください。
 
@@ -49,6 +51,8 @@ npx tsc --noEmit
 
 出典の帰属と原文引用は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) に記録。第63区は位置 CSV の旧会場（国分寺中学校体育館）を市の2026年8月一覧と照合し、国分寺図書館の公式施設座標に置き換えました。ことでんバスは GTFS データリポジトリの香川県一覧で配布を確認できなかったため、事業者の公式 ZIP を採用しました。[高松市の案内](https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/senkyo/oshirase/ichiran.html)・[リポジトリの香川県一覧](https://api.gtfs-data.jp/v2/feeds?pref=37)・[ことでんバス公式](https://www.kotoden.co.jp/publichtm/gtfs/index.html)
 
-ブラウザー検証を再実行するには Playwright の Chromium をセットアップして `npm run screens` を実行します。配布版のデータから図を再生成するには `npm run submission` を実行します。
+ブラウザー検証は Playwright の Chromium をセットアップして `npm run screens` で再実行できます。WebKit と Firefox が利用できる環境では、同じコマンドで390px幅の検証結果も記録します。数字や施設名を含む日本語を撮影するため、環境側に日本語のゴシック体を用意します。図と提出用の数値は、画面検証のあとに `npm run submission` で再生成できます。
+
+伊賀の GTFS 結合試験を提出用の試験件数に含める場合は、`bash packages/transit-core/scripts/fetch-data.sh`、`npm run test:iga`、`npm run submission -- --include-iga` の順に実行します。
 
 テスト結果・データ件数・属性数は [提出用の数値](submission/facts.json) に記録。スクリーンショットと SVG は `submission/` に収録しています。
