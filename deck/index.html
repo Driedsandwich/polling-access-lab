@@ -58,7 +58,6 @@
   .cover .tour { margin-top: 9px; }
   .cover .rail { gap: 13px; }
   .cover .rail-item p { margin-top: 4px; }
-  .cover blockquote.panel { padding: 11px 16px; }
   .rail p, .panel p { margin-top: 7px; }
   .rail-item { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; }
   .rail-item h3 { margin-top: 4px; }
@@ -89,7 +88,6 @@
   .screenshot-header { height: 58px; --img-width: 1368px; --img-left: -95px; --img-top: 0px; }
   .api-highlight { position: absolute; top: 10px; right: 1px; width: 47px; height: 39px; border: 4px solid var(--accent); border-radius: 10px; }
   .screenshot-mobile { width: 390px; height: 493px; --img-width: 390px; margin-inline: auto; }
-  .example-line { margin-top: 3px; font-size: 24px; }
   table { width: 100%; border-collapse: collapse; font-size: 29px; }
   th, td { padding: 11px 16px; border-bottom: 2px solid var(--line); text-align: left; vertical-align: top; }
   thead { background: var(--wash); color: var(--accent-dark); }
@@ -100,7 +98,11 @@
   .steps { margin: 10px 0 0; padding-left: 1.3em; }
   .steps li + li { margin-top: 10px; }
   .verification-table th:first-child { white-space: nowrap; }
-  .sources-table th, .sources-table td { padding: 10px 12px; font-size: 25px; }
+  .sources-table th, .sources-table td { padding: 7px 12px; font-size: 25px; line-height: 1.38; }
+  #resources .split { grid-template-columns: 560px minmax(0, 1fr); margin-top: 18px; }
+  .supplement { margin-top: 16px; padding: 10px 18px; background: var(--wash); border-left: 4px solid var(--line); }
+  .supplement h3 { font-size: 26px; }
+  .supplement ul { margin: 4px 0 0; padding-left: 1.2em; }
   .links { display: grid; gap: 16px; }
   .links a { overflow-wrap: anywhere; }
   code { font-size: .94em; font-family: inherit; font-weight: 700; overflow-wrap: anywhere; }
@@ -152,7 +154,6 @@
           <span class="badge pin" aria-hidden="true" style="left: 193px; top: 209px">③</span>
         </div>
         <figcaption>実画面・<span data-fact="comparison.closedId" data-prefix="第" data-suffix="区">第5区</span>から<span data-fact="comparison.destinationId" data-prefix="第" data-suffix="区">第6区</span>への変更案を適用中</figcaption>
-        <p class="example-line">本作は高齢者の投票の往復、『通える高校・帰れる放課後』は群馬の高校生の登下校のバスを問う。</p>
       </figure>
       <div class="rail">
         <div class="rail-item"><span class="badge" aria-hidden="true">①</span><div>
@@ -161,8 +162,7 @@
           <p class="small">徒歩＋直通バスで新たに片道<span data-fact="comparison.thresholdMinutes" data-suffix="分">20分</span>を超える推計。両案で算定できた推計<span data-fact="comparison.district.transition.comparable" data-suffix="人">2,967人</span>が母数。</p>
         </div></div>
         <div class="rail-item"><span class="badge" aria-hidden="true">②</span><div><h3>現状と変更案</h3><p class="small">同じ条件で、市全体の基準超過人数を左右で読む。</p></div></div>
-        <div class="rail-item"><span class="badge" aria-hidden="true">③</span><div><h3><span data-fact="counts.closureOptions" data-suffix="案">350案</span>を比較</h3><p class="small">閉鎖する投票所と代替先を選び、両案の条件をそろえる。</p></div></div>
-        <blockquote class="panel small">「各比較は投票所を仮に<span data-fact="description" data-format="excerpt" data-suffix="か所">1か所</span>閉じた場合の試算です。」市の閉鎖計画を示すものではありません。</blockquote>
+        <div class="rail-item"><span class="badge" aria-hidden="true">③</span><div><h3><span data-fact="counts.closureOptions" data-suffix="案">350案</span>を比較</h3><p class="small">投票所を<span data-fact="description" data-format="excerpt" data-suffix="か所">1か所</span>閉じて振り替える条件を設定する。</p></div></div>
       </div>
     </div>
   </div>
@@ -179,21 +179,21 @@
       <figure>
         <div class="screen-group">
           <div class="crop screenshot-counts"><img src="../submission/screens/1440-closure.png" alt="市全体の現状と変更案の基準超過人数"></div>
-          <div class="crop screenshot-uncomputed"><img src="../submission/screens/1440-closure.png" alt="市全体の経路未算定は左右の地図の下に表示"></div>
-          <div class="crop screenshot-details"><img src="../submission/screens/1440-closure.png" alt="画面下の影響の内訳。対象区の基準超過、片道時間の分布、経路未算定を対比"></div>
+          <div class="crop screenshot-uncomputed"><img src="../submission/screens/1440-closure.png" alt="左右の地図の下に表示する市全体の経路集計の内訳"></div>
+          <div class="crop screenshot-details"><img src="../submission/screens/1440-closure.png" alt="画面下の影響の内訳。対象区の基準超過、片道時間の分布、人口の内訳を対比"></div>
         </div>
         <figcaption>実画面・左右の集計欄と、画面下の「影響の内訳」を抜粋</figcaption>
       </figure>
       <div class="rail">
         <div><h3>現状は推計<span data-fact="baseline.bus_walk.over" data-suffix="人">53,075人</span></h3><p class="small">徒歩＋直通バスで、片道<span data-fact="comparison.thresholdMinutes" data-suffix="分">20分</span>を超える市全体の推計人数。</p></div>
-        <div><h3>経路未算定と集計外</h3><p class="small">推計<span data-fact="baseline.bus_walk.uncalculated" data-suffix="人">493人</span>は時間を算定できず、<span data-fact="counts.populationOutsideEstimate" data-suffix="人">251人</span>は人口配分の対象外。</p></div>
+        <div><h3>片道時間を出した人数</h3><p class="small">現状の徒歩＋直通バスでは推計<span data-fact="baseline.bus_walk.estimated" data-suffix="人">114,526人</span>。画面下の「影響の内訳」で対象区の推計と集計範囲を読む。</p></div>
         <div><h3>徒歩と直通バスを切り替える</h3><p class="small">徒歩のみ／徒歩＋直通バスと、片道<span data-fact="assumptions.thresholdsMinutes.0">15</span>・<span data-fact="assumptions.thresholdsMinutes.1">20</span>・<span data-fact="assumptions.thresholdsMinutes.2" data-suffix="分">30分</span>の基準を両案に適用。</p></div>
         <div class="panel small"><p>GTFS は停留所<span data-fact="counts.gtfsStops" data-suffix="か所">658か所</span>・収録<span data-fact="counts.gtfsTrips" data-suffix="便">1,034便</span>。検証記録は試験<span data-fact="verification.testsPassed" data-suffix="件">58件</span>合格。MCP は<span data-fact="verification.mcpTools" data-format="length" data-suffix="ツール">3ツール</span>。</p></div>
       </div>
     </div>
   </div>
   <footer class="foot"><span>出典 <a href="../submission/facts.json">facts.json</a> の counts・baseline・assumptions・verification、<a href="../README.md">README</a>「使う人向け」、収録画面</span><span>設定と内訳</span></footer>
-  <aside class="speaker-note" hidden><p>投票所間の直線距離で代替先を選んだあと、移動手段と基準を両案に適用できます。市全体の経路未算定と、画面下の対象投票区の内訳をたどります。</p></aside>
+  <aside class="speaker-note" hidden><p>投票所間の直線距離で代替先を選んだあと、移動手段と基準を両案に適用できます。市全体の集計から画面下の対象投票区の内訳をたどります。</p></aside>
 </section>
 
 <section class="slide" id="comparison" aria-labelledby="title-comparison">
@@ -214,7 +214,7 @@
             <tr><th scope="row">対象区の片道時間・中央値</th><td><span data-fact="comparison.district.current.distribution.medianMinutes" data-suffix="分">16.03分</span></td><td><span data-fact="comparison.district.changed.distribution.medianMinutes" data-suffix="分">39.98分</span></td></tr>
             <tr><th scope="row">対象区の片道時間・<span data-fact="comparison.district.current.distribution.p90Minutes" data-format="percentile" data-suffix="パーセンタイル">90パーセンタイル</span></th><td><span data-fact="comparison.district.current.distribution.p90Minutes" data-suffix="分">67.23分</span></td><td><span data-fact="comparison.district.changed.distribution.p90Minutes" data-suffix="分">93.47分</span></td></tr>
             <tr><th scope="row">市全体の基準超過（推計）</th><td><span data-fact="comparison.city.current.over" data-suffix="人">53,075人</span></td><td><span data-fact="comparison.city.changed.over" data-suffix="人">55,279人</span></td></tr>
-            <tr><th scope="row">市全体の経路未算定（推計）</th><td><span data-fact="comparison.city.current.uncalculated" data-suffix="人">493人</span></td><td><span data-fact="comparison.city.changed.uncalculated" data-suffix="人">493人</span></td></tr>
+            <tr><th scope="row">市全体で片道時間を算定（推計）</th><td><span data-fact="comparison.city.current.estimated" data-suffix="人">114,526人</span></td><td><span data-fact="comparison.city.changed.estimated" data-suffix="人">114,526人</span></td></tr>
           </tbody>
         </table>
         <p class="small">対象区は両案で算定できた推計<span data-fact="comparison.district.transition.comparable" data-suffix="人">2,967人</span>。分位は算定済みの人口で重み付け。</p>
@@ -233,14 +233,12 @@
 <section class="slide" id="population" aria-labelledby="title-population">
   <header class="masthead"><span>投票所まで何分</span><span>推計の対象</span></header>
   <div class="content">
-    <h2 id="title-population">配分できない人口と、経路未算定を分ける</h2>
+    <h2 id="title-population">国勢調査の小地域人口から投票区の人口を推計する</h2>
     <p class="lead"><span data-fact="assumptions.populationYear" data-format="raw" data-suffix="年">2020年</span>国勢調査の小地域人口を使い、<span data-fact="assumptions.minimumAge" data-suffix="歳以上">65歳以上</span>を投票区に配分。</p>
     <div class="split wide-left">
       <div class="stack">
         <div class="panel dark"><p class="label">高松市の公表人口</p><p class="hero-value"><span data-fact="counts.municipalPopulation" data-suffix="人">115,270人</span></p></div>
         <div class="panel"><p class="metric-line"><strong class="metric"><span data-fact="counts.estimatedPopulation" data-suffix="人">115,019人</span></strong> 投票区に配分した推計人口</p><p class="small">徒歩＋直通バスの現状では推計<span data-fact="baseline.bus_walk.estimated" data-suffix="人">114,526人</span>の経路を算定。</p></div>
-        <div class="panel"><h3>集計外 <span data-fact="counts.populationOutsideEstimate" data-suffix="人">251人</span></h3><p class="small">公表人口のうち、投票区に配分できなかった人口。</p></div>
-        <div class="panel"><h3>経路未算定 推計<span data-fact="baseline.bus_walk.uncalculated" data-suffix="人">493人</span></h3><p class="small">配分済みで片道時間が出なかった人口。基準超過の人数から除いて別掲。</p></div>
       </div>
       <div class="stack">
         <div class="panel lit"><h3>小地域が複数の投票区にまたがる場合</h3><p>対応する投票区に均等配分し、整数にした余りは投票区IDの小さい順に配る。分割した小地域は<span data-fact="counts.splitAreas">53</span>。</p></div>
@@ -250,19 +248,19 @@
           <tr><th scope="row">数値人口のある小地域</th><td><span data-fact="counts.numericAreas">219</span></td></tr>
           <tr><th scope="row">代表点のある小地域</th><td><span data-fact="counts.areasWithCentroid">219</span></td></tr>
         </tbody></table>
-        <p class="small">実際の居住分布と小地域内の投票区対応には未確認の部分がある。番地の範囲や区域欄の原文は配布せず、人口・時間の統計推計を公開。</p>
+        <p class="small">出発地点には、小地域の境界から求めた面積重心を使う。</p>
       </div>
     </div>
   </div>
   <footer class="foot"><span>出典 <a href="../submission/facts.json">facts.json</a> の counts・baseline・assumptions、<a href="../README.md">README</a>「試算の方法と限界」、<a href="../THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES</a></span><span>人口の配分</span></footer>
-  <aside class="speaker-note" hidden><p>小地域が複数の投票区に対応するときは均等に配分します。配分できなかった公表人口と、配分済みで所要時間を算定できなかった人口は、集計上の位置が異なります。</p></aside>
+  <aside class="speaker-note" hidden><p>小地域が複数の投票区に対応するときは均等に配分します。配分人口をもとに経路を探索し、片道時間が出た人口から基準超過を集計します。</p></aside>
 </section>
 
 <section class="slide" id="gtfs" aria-labelledby="title-gtfs">
   <header class="masthead"><span>投票所まで何分</span><span>GTFS 賞 · 事業者公式配布データ</span></header>
   <div class="content">
-    <h2 id="title-gtfs">その日のうちに帰れる組合せから、往路を測る</h2>
-    <p class="lead">代表の日曜 <span data-fact="assumptions.serviceDate">2026-12-13</span>（日本時間）。車を使わず、徒歩とことでんバスの直通便を使う。</p>
+    <h2 id="title-gtfs">その日のうちに帰れる組合せから、往路を推計する</h2>
+    <p class="lead">代表の日曜 <span data-fact="assumptions.serviceDate">2026-12-13</span>（日本時間）。移動手段は徒歩とことでんバスの直通便。</p>
     <div class="flow" aria-label="往復条件">
       <div class="panel lit"><p class="label">自宅側を出発</p><p class="metric"><span data-fact="assumptions.departureFrom">07:00</span> 以降</p></div>
       <span class="arrow" aria-hidden="true">→</span>
@@ -272,8 +270,8 @@
     </div>
     <div class="split wide-left">
       <div class="stack">
-        <div class="panel"><h3>徒歩は同じ陸域内</h3><p>小地域の面積加重重心からの直線距離を<span data-fact="assumptions.walkingDetourFactor" data-suffix="倍">1.3倍</span>し、時速<span data-fact="assumptions.walkingSpeedKmh" data-suffix="km">3km</span>で換算。秒単位に丸める。</p></div>
-        <div class="panel"><h3>直通便と徒歩で往復を組む</h3><p>停留所までの徒歩は各端で<span data-fact="assumptions.maxWalkToStopMinutes" data-suffix="分">12分</span>以内。帰着条件を満たす組合せから往路が最短のものを採用。最初の待ち時間や遅延は片道時間に含めない。</p></div>
+        <div class="panel"><h3>徒歩は同じ陸域内</h3><p>小地域の面積重心、投票所の施設代表点、停留所を結ぶ徒歩区間は、直線距離を<span data-fact="assumptions.walkingDetourFactor" data-suffix="倍">1.3倍</span>し、時速<span data-fact="assumptions.walkingSpeedKmh" data-suffix="km">3km</span>で換算。秒単位に丸める。</p></div>
+        <div class="panel"><h3>直通便と徒歩で往復を組む</h3><p>停留所までの徒歩は各端で<span data-fact="assumptions.maxWalkToStopMinutes" data-suffix="分">12分</span>以内。帰着条件を満たす組合せから往路が最短のものを採用。バスの時刻表に合わせて出発する条件で計算する。</p></div>
       </div>
       <div class="panel dark">
         <h3>ことでんバス公式の GTFS-JP</h3>
@@ -286,7 +284,7 @@
     </div>
   </div>
   <footer class="foot"><span>出典 <a href="../submission/facts.json">facts.json</a> の assumptions・feed・counts・baseline、<a href="../README.md">README</a>「試算の方法と限界」「出典と利用条件」</span><span>GTFS と時間条件</span></footer>
-  <aside class="speaker-note" hidden><p>往路が短くても滞在後に帰着できなければ採用しません。バスの時刻に合わせて出発する前提で、片道時間に最初の待ち時間は加えません。</p></aside>
+  <aside class="speaker-note" hidden><p>会場での滞在と帰宅の時刻を満たす組合せから、往路が最短のものを採用します。バスを使うときは時刻表に合わせて出発する前提です。</p></aside>
 </section>
 
 <section class="slide" id="reproduce" aria-labelledby="title-reproduce">
@@ -315,18 +313,17 @@
     <h2 id="title-utility">再編の候補を比べ、現地で確かめる論点を選ぶ</h2>
     <p class="lead">選管・議会・住民が、投票所を見直す案の負担について話し合うための材料。</p>
     <div class="three">
-      <div class="panel lit"><h3>選管 · 候補を絞るとき</h3><p>閉鎖候補と代替先を選び、影響の大きい投票区と時間を算定できない人口を確認する。</p></div>
+      <div class="panel lit"><h3>選管 · 候補を絞るとき</h3><p>閉鎖候補と代替先を選び、片道の基準を新たに超える推計人数から、影響の大きい案を探す。</p></div>
       <div class="panel lit"><h3>議会 · 案を審議するとき</h3><p>現状と変更案の差、試算の母数と時刻の前提をそろえ、施設や地域の事情と併せて検討する。</p></div>
       <div class="panel lit"><h3>住民 · 案を確認するとき</h3><p>変更先で片道時間がどう変わるかを知り、坂道や会場への出入りなどの事情を伝える。</p></div>
     </div>
     <div class="split wide-left">
       <div class="panel dark"><p class="label"><span data-fact="comparison.closedId" data-prefix="第" data-suffix="区">第5区</span> → <span data-fact="comparison.destinationId" data-prefix="第" data-suffix="区">第6区</span> · 徒歩＋直通バス</p><p class="hero-value"><span data-fact="comparison.newOver" data-suffix="人">2,204人</span></p><p>両案で算定できた推計<span data-fact="comparison.district.transition.comparable" data-suffix="人">2,967人</span>のうち、新たに片道<span data-fact="comparison.thresholdMinutes" data-suffix="分">20分</span>を超える推計。</p></div>
-      <div class="panel"><h3>差が大きい条件から現地を確認</h3><p>代替先を固定し、徒歩のみと徒歩＋直通バス、片道<span data-fact="assumptions.thresholdsMinutes.0">15</span>・<span data-fact="assumptions.thresholdsMinutes.1">20</span>・<span data-fact="assumptions.thresholdsMinutes.2" data-suffix="分">30分</span>を切り替え、基準超過と経路未算定を比べる。差が大きい条件を手がかりに、停留所までの道や帰りの便を確認する。</p></div>
+      <div class="panel"><h3>差が大きい条件から現地を確認</h3><p>代替先を固定し、徒歩のみと徒歩＋直通バス、片道<span data-fact="assumptions.thresholdsMinutes.0">15</span>・<span data-fact="assumptions.thresholdsMinutes.1">20</span>・<span data-fact="assumptions.thresholdsMinutes.2" data-suffix="分">30分</span>を切り替え、基準超過と片道時間の算定範囲を比べる。差が大きい条件を手がかりに、停留所までの道や帰りの便を確認する。</p></div>
     </div>
-    <p class="band small">しきい値と移動手段は画面で変えられる。人口の均等配分や面積重心による推計の振れ幅、個人の実移動時間、現在の有権者数は別途確認が必要。</p>
   </div>
   <footer class="foot"><span>出典 <a href="../submission/facts.json">facts.json</a> の comparison・assumptions、<a href="../README.md">README</a>「使う人向け」「試算の方法と限界」。利用場面は提案。</span><span>実用度</span></footer>
-  <aside class="speaker-note" hidden><p>選管が代替先を絞る場面では、条件を切り替えて経路未算定も確認します。負担が増える条件を手がかりに、停留所までの歩行や帰路を現地で確認できます。</p></aside>
+  <aside class="speaker-note" hidden><p>選管が代替先を絞る場面では、基準と移動手段を切り替えて算定範囲と基準超過を確認します。負担が増える条件を手がかりに、停留所までの歩行や帰路を現地で確認できます。</p></aside>
 </section>
 
 <section class="slide" id="quality" aria-labelledby="title-quality">
@@ -339,14 +336,14 @@
         <div class="panel dark"><p class="label">提出用記録 · 標準試験</p><p class="hero-value"><span data-fact="verification.testsPassed">58</span> / <span data-fact="verification.testsTotal" data-suffix="件">58件</span> 合格</p><p class="small">tsc エラー <span data-fact="verification.tscErrors" data-suffix="件">0件</span>。</p></div>
         <table class="verification-table"><thead><tr><th scope="col">既存試験</th><th scope="col">検証内容</th></tr></thead><tbody>
           <tr><th scope="row"><a href="../test/access.test.mjs">access</a></th><td>人口の内訳保存と静的 API の出力</td></tr>
-          <tr><th scope="row"><a href="../test/model.test.mjs">model</a></th><td>同日帰着、基準ちょうどの判定、経路未算定の変化</td></tr>
+          <tr><th scope="row"><a href="../test/model.test.mjs">model</a></th><td>同日帰着、基準ちょうどの判定、経路の算定状況の変化</td></tr>
           <tr><th scope="row"><a href="../test/mcp.test.mjs">mcp</a></th><td>同梱データで、この案の MCP と共通関数の出力が一致</td></tr>
         </tbody></table>
-        <p class="small">同梱版の画面・API・MCP で、この案の新規超過を照合。WebKit と Firefox は検証環境で利用不可。</p>
+        <p class="small">同梱版の画面・API・MCP で新規超過の人数を照合。Chromium で幅<span data-fact="verification.overflow390Px" data-format="width" data-suffix="px">390px</span>の初期表示・変更案の選択中・適用後を確認。</p>
       </div>
       <figure class="panel">
         <div class="crop screenshot-mobile"><img src="../submission/screens/390-closure.png" alt="モバイル幅で変更案を適用した画面の上部"></div>
-        <figcaption>実画面・幅<span data-fact="verification.overflow390Px" data-format="width" data-suffix="px">390px</span>。Chromium のブラウザ確認<span data-fact="verification.browserChecks" data-suffix="件">23件</span>。横はみ出し<span data-fact="verification.overflow390Px">0</span>、操作部の最小幅・高さは<span data-fact="verification.minControlWidthPx" data-suffix="px">44px</span>・<span data-fact="verification.minControlHeightPx" data-suffix="px">44px</span>。</figcaption>
+        <figcaption>変更案を適用した実画面。Chromium の確認項目は<span data-fact="verification.browserChecks" data-suffix="件">23件</span>。横はみ出し<span data-fact="verification.overflow390Px">0</span>、操作部の最小幅・高さは<span data-fact="verification.minControlWidthPx" data-suffix="px">44px</span>・<span data-fact="verification.minControlHeightPx" data-suffix="px">44px</span>。</figcaption>
       </figure>
     </div>
   </div>
@@ -361,20 +358,20 @@
     <p class="lead">小地域からの往復、投票先の変更、人口の基準超過を、同じ条件で繰り返し比較できるようにした。</p>
     <div class="split wide-left">
       <div class="stack">
-        <div class="panel lit"><h3>往路だけでは把握できない負担</h3><p>時刻表から帰着できる組合せに絞り、片道時間を比較。経路が出ない人口も残し、変更で新たに基準を超える人口を捉える。</p></div>
-        <div class="panel"><h3>地理と人口の単位が異なる</h3><p>統計の小地域を投票区へ配分し、直通便の時刻と同じ陸域内の徒歩をつなぐ。配分の対象外と経路未算定は個別に数える。</p></div>
+        <div class="panel lit"><h3>帰宅できる時刻から往路を選ぶ</h3><p>時刻表から帰着できる組合せに絞り、片道時間を比較。現状と変更案の両方で片道時間を出した人口から、新たに基準を超える人数を集計する。</p></div>
+        <div class="panel"><h3>地理と人口の単位が異なる</h3><p>統計の小地域を投票区へ配分し、直通便の時刻と同じ陸域内の徒歩をつなぐ。</p></div>
         <blockquote class="band small">「結果に版、条件、出典、根拠 ID を付けています。」 <a href="../mcp/README.md">MCP の説明</a></blockquote>
       </div>
       <div class="panel dark">
         <h3>AI が使う MCP の<span data-fact="verification.mcpTools" data-format="length" data-suffix="ツール">3ツール</span></h3>
         <p class="small"><code>list_polling_places</code> ／ 投票所のIDと位置</p>
-        <p class="small"><code>district_access</code> ／ 現状の負担と未算定</p>
+        <p class="small"><code>district_access</code> ／ 現状の片道時間と経路集計の内訳</p>
         <p class="small"><code>simulate_closure</code> ／ 振替案の前後と変化</p>
         <p>議会資料を作るときは、閉鎖・代替先IDと基準を指定して取得する。AI が返す新規超過と比較可能人口を人が画面と照合し、<code>dataVersion</code> と根拠IDを出典に残す。</p>
         <p class="small"><a href="#reproduce">比較条件と照合手順へ</a></p>
       </div>
     </div>
-    <p class="band small">GTFS を更新したときは、元の版と更新版で同じ条件を照合し、差と経路未算定を確認してから引用する。<a href="#reproduce">更新・照合の手順</a></p>
+    <p class="band small">GTFS を更新したときは、元の版と更新版で同じ条件を照合し、基準超過人数と算定範囲の差を確かめてから引用する。<a href="#reproduce">更新・照合の手順</a></p>
   </div>
   <footer class="foot"><span>出典 <a href="../submission/facts.json">facts.json</a> の assumptions・comparison・verification、<a href="../README.md">README</a>、<a href="../mcp/README.md">MCP の説明</a>。AI の利用場面は提案。</span><span>挑戦度</span></footer>
   <aside class="speaker-note" hidden><p>AI に条件を渡すと、集計結果を機械で扱えます。人が画面と照合し、版と根拠IDを残しておくと、ダイヤ更新後にも同じ条件を確かめられます。</p></aside>
@@ -384,28 +381,37 @@
   <header class="masthead"><span>投票所まで何分</span><span>DriedSandwich</span></header>
   <div class="content">
     <h2 id="title-resources">実行先・データの出典と利用条件</h2>
-    <div class="split" style="grid-template-columns: 676px 1fr">
+    <div class="split">
       <div class="stack">
         <div class="panel dark links">
           <div><p class="label">実行サイト</p><p class="small"><a href="https://driedsandwich.github.io/polling-access-lab/">https://driedsandwich.github.io/<wbr>polling-access-lab/</a></p></div>
           <div><p class="label">公開 API（GET）</p><p class="small"><a href="https://driedsandwich.github.io/polling-access-lab/api/v1/index.json">JSON API の索引</a> ／ <a href="https://driedsandwich.github.io/polling-access-lab/openapi.json">OpenAPI</a></p></div>
           <div><p class="label">MCP と AI 向け案内</p><p class="small"><a href="../mcp/README.md">MCP 接続方法（mcp/README.md）</a> ／ <a href="https://driedsandwich.github.io/polling-access-lab/llms.txt">llms.txt</a></p><p class="small"><code>node mcp/server.mjs</code> でローカル接続。</p></div>
         </div>
-        <p class="small">実行先・入口の記載は <a href="../README.md">README</a> と <a href="../mcp/README.md">MCP の説明</a> に準拠。自作コードは MIT。</p>
       </div>
       <div class="stack">
         <table class="sources-table" aria-label="データの出典と利用条件"><thead><tr><th scope="col">原データ</th><th scope="col">利用条件と加工</th></tr></thead><tbody>
           <tr><th scope="row">高松市 <a href="https://opendata.smartcity-takamatsu.jp/ckan/dataset/polling_place_list">「投票所一覧」</a>・<a href="https://opendata.smartcity-takamatsu.jp/ckan/dataset/library">「図書館」</a></th><td><a href="https://opendata.smartcity-takamatsu.jp/odp/tos/">市オープンデータ利用規約</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 表示国際</a>）。名称・座標を抽出し現会場を補正。</td></tr>
-          <tr><th scope="row">高松市 <a href="https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/senkyo/oshirase/ichiran.files/202608itiran.pdf">「投票区・投票所一覧表」</a></th><td><a href="https://www.city.takamatsu.kagawa.jp/homepage/thissite.html">市サイトの著作権欄</a>。PDF 固有のオープンライセンス表示は未確認。区域欄を手元で加工し統計推計を配布。</td></tr>
+          <tr><th scope="row">高松市 <a href="https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/senkyo/oshirase/ichiran.files/202608itiran.pdf">「投票区・投票所一覧表」</a></th><td><a href="https://www.city.takamatsu.kagawa.jp/homepage/thissite.html">市サイトの著作権欄</a>。区域欄から配布するのは人口と所要時間の推計のみ（原文と町字・番地範囲の転記は配布対象外）。</td></tr>
           <tr><th scope="row">総務省統計局 <a href="https://www.e-stat.go.jp/stat-search/files?layout=dataset&amp;stat_infid=000032163635">国勢調査 小地域集計</a>・<a href="https://www.e-stat.go.jp/help/data-definition-information/download">町丁・字等別境界</a></th><td><a href="https://www.e-stat.go.jp/terms-of-use">e-Stat 利用規約</a>「コンテンツを利用する際は出典を記載してください。」人口の抽出・配分、重心の計算。</td></tr>
           <tr><th scope="row">ことでんバス <a href="https://www.kotoden.co.jp/publichtm/gtfs/index.html">公式 GTFS-JP</a></th><td><a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 表示国際</a>。直通便検索と停留所位置に加工。</td></tr>
           <tr><th scope="row">国土交通省 <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html">国土数値情報 行政区域データ</a></th><td><a href="https://nlftp.mlit.go.jp/ksj/other/agreement.html">国土数値情報の利用規約</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 表示国際</a>）。高松市境界を抽出・簡略化。</td></tr>
         </tbody></table>
-        <p class="small">ライセンスの版と原文引用は <a href="../THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES</a>、取得時刻と原本の照合情報は <a href="../data/manifests/source-manifest.json">出典マニフェスト</a>。</p>
+        <p class="small">自作コードは MIT。規約の引用は <a href="../THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES</a>、取得記録は <a href="../data/manifests/source-manifest.json">出典マニフェスト</a>。</p>
       </div>
     </div>
+    <aside class="supplement small" aria-labelledby="title-supplement">
+      <h3 id="title-supplement">補足 · 今後の確かめ</h3>
+      <ul>
+        <li>市の一覧に施設がある投票区で単独閉鎖を想定した試算。実際の再編は、市の案内と候補施設の受入条件を確かめる。</li>
+        <li>国勢調査の公表人口のうち<span data-fact="counts.populationOutsideEstimate" data-suffix="人">251人</span>は配分の集計外。居住分布に照らして均等配分の影響を調べ、現在の有権者数を確認する。</li>
+        <li>現状の徒歩＋直通バスでは、配分人口のうち推計<span data-fact="baseline.bus_walk.uncalculated" data-suffix="人">493人</span>は時間の集計外。実際の道・坂・会場出入口で徒歩推計を確かめる。</li>
+        <li>代表日の日曜ダイヤで、鉄道・船・乗り継ぎは範囲外。自宅での待ち時間や遅延も含め、実際の往復との時間差を確かめる。</li>
+        <li>Chromium の確認項目を WebKit と Firefox でも確かめる。</li>
+      </ul>
+    </aside>
   </div>
-  <footer class="foot"><span>出典 <a href="../README.md">README</a>「出典と利用条件」、<a href="../THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES</a></span><span>実行先と出典</span></footer>
+  <footer class="foot"><span>出典 <a href="../README.md">README</a>「試算の方法と限界」「出典と利用条件」、<a href="../submission/facts.json">facts.json</a>、<a href="../submission/screens/check.json">画面検証記録</a></span><span>実行先と出典</span></footer>
   <aside class="speaker-note" hidden><p>実行サイト、読み取り API、AI 向け案内はここから開けます。MCP はリポジトリで起動し、データの利用条件は各出典のリンクを参照してください。</p></aside>
 </section>
 </main>

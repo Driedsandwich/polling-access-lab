@@ -38,8 +38,7 @@
 | 2 | 5候補 | 本文 | `assumptions.candidateCount` | `5` |
 | 2 | 53,075人 | 本文 | `baseline.bus_walk.over` | `53075` |
 | 2 | 20分 | 本文 | `comparison.thresholdMinutes` | `20` |
-| 2 | 493人 | 本文 | `baseline.bus_walk.uncalculated` | `493` |
-| 2 | 251人 | 本文 | `counts.populationOutsideEstimate` | `251` |
+| 2 | 114,526人 | 本文 | `baseline.bus_walk.estimated` | `114526` |
 | 2 | 15 | 本文 | `assumptions.thresholdsMinutes.0` | `15` |
 | 2 | 20 | 本文 | `assumptions.thresholdsMinutes.1` | `20` |
 | 2 | 30分 | 本文 | `assumptions.thresholdsMinutes.2` | `30` |
@@ -83,8 +82,8 @@
 | 3 | 93.47分 | 本文 | `comparison.district.changed.distribution.p90Minutes` | `93.47` |
 | 3 | 53,075人 | 本文 | `comparison.city.current.over` | `53075` |
 | 3 | 55,279人 | 本文 | `comparison.city.changed.over` | `55279` |
-| 3 | 493人 | 本文 | `comparison.city.current.uncalculated` | `493` |
-| 3 | 493人 | 本文 | `comparison.city.changed.uncalculated` | `493` |
+| 3 | 114,526人 | 本文 | `comparison.city.current.estimated` | `114526` |
+| 3 | 114,526人 | 本文 | `comparison.city.changed.estimated` | `114526` |
 | 3 | 2,967人 | 本文 | `comparison.district.transition.comparable` | `2967` |
 | 3 | 2,204人 | 本文 | `comparison.newOver` | `2204` |
 | 3 | 3ツール | 本文 | `verification.mcpTools` | `["list_polling_places","district_access","simulate_closure"]` |
@@ -94,8 +93,6 @@
 | 4 | 115,270人 | 本文 | `counts.municipalPopulation` | `115270` |
 | 4 | 115,019人 | 本文 | `counts.estimatedPopulation` | `115019` |
 | 4 | 114,526人 | 本文 | `baseline.bus_walk.estimated` | `114526` |
-| 4 | 251人 | 本文 | `counts.populationOutsideEstimate` | `251` |
-| 4 | 493人 | 本文 | `baseline.bus_walk.uncalculated` | `493` |
 | 4 | 53 | 本文 | `counts.splitAreas` | `53` |
 | 4 | 277行 | 本文 | `counts.censusSmallAreaRows` | `277` |
 | 4 | 228 | 本文 | `counts.matchedCensusAreas` | `228` |
@@ -164,24 +161,26 @@
 | 8 | 07:00 | 画面・screenshot-mobile | `assumptions.departureFrom` | `"07:00"` |
 | 8 | 19:00 | 画面・screenshot-mobile | `assumptions.returnBy` | `"19:00"` |
 | 9 | 3ツール | 本文 | `verification.mcpTools` | `["list_polling_places","district_access","simulate_closure"]` |
+| 10 | 251人 | 本文 | `counts.populationOutsideEstimate` | `251` |
+| 10 | 493人 | 本文 | `baseline.bus_walk.uncalculated` | `493` |
 <!-- numbers:end -->
 
 ## 審査員役での読み直し
 
 | 物差し | 修正前 | 修正後 | 評価を下げた箇所と資料での手当て |
 | --- | --- | --- | --- |
-| 実用度 | 4/5 | 4/5 | 代表点や均等配分の影響を判断しづらかった。代替先を固定して条件を切り替え、差が大きい条件から停留所への道や帰りの便を確認する手順を追加。近似の影響量は検証していない。 |
+| 実用度 | 4/5 | 4/5 | 代表点や均等配分の影響を判断しづらかった。代替先を固定して条件を切り替え、差が大きい条件から停留所への道や帰りの便を確認する手順を追加。近似の影響量は最終頁の「補足」で今後確かめる点として示した。 |
 | 完成度 | 4/5 | 5/5 | JSON のどの値と MCP のどの引数を照合するかが一読で分かりにくかった。JSON のキーと MCP の引数を明示し、同梱版の実画面・静的 API・MCP の出力を再照合。点は同梱版を対象とする。 |
-| 挑戦度 | 3/5 | 4/5 | AI の取得口が機能紹介にとどまっていた。議会資料への引用時に人が母数、条件、版と根拠IDを確認する流れと、GTFS 更新時の照合手順を追記。実際の継続運用は確認していない。 |
+| 挑戦度 | 3/5 | 4/5 | AI の取得口が機能紹介にとどまっていた。議会資料への引用時に人が母数、条件、版と根拠IDを確認する流れと、GTFS 更新時の照合手順を追記。議会資料での利用は提案として示した。 |
 
 ## 改訂原稿からの修正
 
 1. 試験の区分は `verification.testSuites.standard` の58件中58件に修正。standard 56件と igaIntegration 2件の内訳は現行 facts.json にないため取り下げた。K2 の「試験56件」も58件に変更した。
 2. ブラウザ確認を18件から `verification.browserChecks` の23件に修正。計測幅390px、横はみ出し0、操作部44pxを掲載した。
-3. WebKit 26.5 での測定という記載を取り下げ、`verification.browser` の Chromium に限った。WebKit と Firefox は `verification.extraEngines` の利用不可を明示した。
+3. 完成度の確認範囲は `verification.browser` の Chromium。幅390pxの初期表示・選択中・適用後は [画面検証記録](../submission/screens/check.json) の `layouts` を参照。WebKit と Firefox は最終頁の「補足」に今後の確認先として記載した。
 4. サイト容量の旧値1,333,222 bytes と合計1,945,594 bytesは、現行の `verification.siteBytes` が1,340,570、`verification.siteAndProcessedBytes` が1,952,942。誌面では動作範囲に関係する API ファイル数を掲載した。
 5. 2,100条件中121条件で両指標が異なるという主張は facts.json にないため取り下げた。比較区の新規超過と市全体の増減は定義と両案の値を示した。
 6. 片道時間の中央値・分位は README「試算の方法と限界」に従い、算定済み人口で重み付けすることを明示した。
 7. 公開先と API は README、MCP の起動・引数は `mcp/README.md`、閉鎖案の照合位置は `site/llms.txt` と同梱 JSON の記録に従って掲載した。MCP はローカル stdio 接続。
-8. 原データ・利用条件は README と THIRD_PARTY_NOTICES に対応する資料・規約へのリンクを追加した。取得・再計算は README の手順と手元入力の条件を掲載した。ライセンスの版番号と原本の完全なハッシュは参照先に置いた。
+8. 原データ・利用条件は README と THIRD_PARTY_NOTICES に対応する資料・規約へのリンクを掲載。市の PDF の区域欄から配布する範囲は人口・所要時間の推計と記載した。取得・再計算は README の手順と手元入力の条件を掲載した。ライセンスの版番号と原本の完全なハッシュは参照先に置いた。
 9. 実画面がないという前提を改め、提供された変更案適用済みの PNG を使用した。GTFS は README で確認できる事業者公式配布と収録版を掲載した。賞の応募区分やリポジトリ掲載状況は誌面で断定していない。
