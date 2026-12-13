@@ -26,6 +26,6 @@ PDF の区域欄は各投票区に属する町字・番地範囲を示します�
 
 ## コードの依存部品
 
-- 共通の直通便検索として提供済みの `packages/transit-core`（MIT）を使用。そのローダーと取得台本は `fflate`（MIT）を利用。
+- 作者が別に作った直通便の計算部品 `packages/transit-core`（MIT・同梱）を使用。そのローダーと取得台本は `fflate`（MIT）を利用。
 - 再計算は `shapefile`（ISC）を利用。MCP は `@modelcontextprotocol/sdk`（MIT）と `zod`（MIT）を利用。
 - 検証と画面取得は TypeScript（Apache-2.0）、Vitest（MIT）、Playwright（Apache-2.0）を利用。依存バージョンは [package-lock.json](package-lock.json)。実行サイトはブラウザーの標準機能と同梱ファイルで動作。写しの日本語描画には実行環境の Noto Sans CJK（OFL-1.1）を使用。
