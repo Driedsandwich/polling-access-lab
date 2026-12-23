@@ -14,101 +14,295 @@
     --wash: #f5f7f8;
     --white: #fff;
     --map: #eef6fa;
-    font: 30px/1.48 "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    font: 32px/1.44 "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
     color: var(--ink);
     background: var(--wash);
     font-variant-numeric: tabular-nums;
+    word-break: auto-phrase;
+    line-break: strict;
   }
   *, *::before, *::after { box-sizing: border-box; }
   body, h1, h2, h3, p, figure, blockquote { margin: 0; }
   a { color: var(--accent-dark); text-underline-offset: .18em; }
   a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-  [data-fact], .nowrap { white-space: nowrap; }
+  .phrase, [data-fact], [data-source], [data-api] { white-space: nowrap; }
+  main { counter-reset: slide; }
   .slide {
+    counter-increment: slide;
     position: relative;
     width: 1920px;
     height: 1080px;
-    padding: 44px 78px 42px;
+    padding: 34px 78px 33px;
     margin: 0 auto 22px;
     background: var(--white);
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
-    gap: 27px;
+    gap: 18px;
   }
-  .masthead, .foot { display: flex; justify-content: space-between; align-items: baseline; gap: 26px; font-size: 24px; }
-  .masthead { border-bottom: 2px solid var(--line); padding-bottom: 15px; font-weight: 700; }
+  .masthead, .foot { display: flex; justify-content: space-between; align-items: baseline; gap: 26px; }
+  .masthead { border-bottom: 2px solid var(--line); padding-bottom: 12px; font-size: 28px; font-weight: 700; }
   .masthead span:last-child { color: var(--accent-dark); }
-  .foot { border-top: 2px solid var(--line); padding-top: 12px; color: var(--muted); }
-  .foot span:last-child { flex: none; }
+  .foot { border-top: 2px solid var(--line); padding-top: 12px; color: var(--muted); font-size: 24px; }
+  .foot::after { content: counter(slide); font-weight: 700; color: var(--accent-dark); }
   .content { min-width: 0; }
-  h1, h2 { font-size: 61px; line-height: 1.18; letter-spacing: -.02em; font-weight: 800; }
-  h1 { font-size: 82px; }
-  h3 { font-size: 34px; line-height: 1.28; }
-  .lead { font-size: 31px; margin-top: 12px; color: var(--muted); }
-  .label, .small, figcaption { font-size: 24px; }
-  .label { font-weight: 750; color: var(--accent-dark); }
+  h1, h2 { font-size: 54px; line-height: 1.18; letter-spacing: -.02em; font-weight: 750; }
+  h1 { font-size: 88px; font-weight: 800; }
+  h3 { font-size: 36px; line-height: 1.25; font-weight: 750; }
+  .lead { margin-top: 9px; color: var(--muted); }
+  .label { font-size: 28px; font-weight: 750; color: var(--accent-dark); }
+  .small, figcaption { font-size: 24px; }
   figcaption { color: var(--muted); margin-top: 8px; }
-  .tour, .split, .three { display: grid; gap: 34px; margin-top: 25px; align-items: start; }
-  .tour { grid-template-columns: 1178px minmax(0, 1fr); }
-  .split { grid-template-columns: 1fr 1fr; }
-  .wide-left { grid-template-columns: 1.25fr 1fr; }
+  .split, .three {
+    display: grid;
+    gap: 34px;
+    margin-top: 25px;
+    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wide-left { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
   .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .stack { display: grid; gap: 16px; align-content: start; }
-  .rail { display: grid; gap: 21px; border-left: 2px solid var(--line); padding-left: 29px; align-content: start; }
-  .cover .tour { margin-top: 9px; }
-  .cover .rail { gap: 13px; }
-  .cover .rail-item p { margin-top: 4px; }
-  .rail p, .panel p { margin-top: 7px; }
-  .rail-item { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; }
-  .rail-item h3 { margin-top: 4px; }
-  .badge { width: 48px; height: 48px; border-radius: 50%; background: var(--accent-dark); color: var(--white); display: grid; place-items: center; font-size: 32px; font-weight: 750; line-height: 1; }
-  .pin { position: absolute; outline: 4px solid var(--white); }
   .panel { background: var(--wash); border: 2px solid var(--line); border-radius: 15px; padding: 23px 28px; }
   .panel.lit { background: var(--map); border-top: 7px solid var(--accent); }
   .panel.dark { color: var(--white); background: var(--accent-dark); border-color: var(--accent-dark); }
+  .panel h3 + p, .panel p + p { margin-top: 10px; }
   .dark .label, .dark a { color: var(--white); }
-  .hero-value { font-size: 78px; font-weight: 800; letter-spacing: -.035em; line-height: 1.07; color: var(--accent-dark); }
+  .hero-value {
+    font-size: 113px;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.04;
+    color: var(--accent-dark);
+  }
+  .hero-value .unit { font-size: .44em; letter-spacing: 0; }
   .dark .hero-value { color: var(--white); }
-  .metric { font-size: 51px; font-weight: 780; color: var(--accent-dark); line-height: 1.14; letter-spacing: -.025em; }
-  .metric-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 25px; }
-  .band { background: var(--map); border-left: 7px solid var(--accent); padding: 14px 24px; margin-top: 21px; }
-  blockquote.band { font-weight: 650; }
-  .crop { position: relative; isolation: isolate; overflow: hidden; background: var(--wash); outline: 1px solid var(--line); outline-offset: -1px; }
-  .crop img { display: block; position: absolute; max-width: none; width: var(--img-width, 1440px); height: auto; left: var(--img-left, 0px); top: var(--img-top, 0px); }
-  .screen-group { display: grid; align-content: start; gap: 9px; position: relative; }
-  .screen-workbench { display: grid; grid-template-columns: 265px 1fr; gap: 12px; }
-  .screen-settings { display: grid; grid-template-rows: 207px 156px; align-content: start; gap: 12px; }
-  .screenshot-hero { height: 191px; --img-width: 1368px; --img-left: -95px; --img-top: -161.5px; }
-  .screenshot-settings { --img-width: 1368px; --img-left: -95px; --img-top: -365px; }
-  .screenshot-conditions { --img-width: 1368px; --img-left: -95px; --img-top: -692px; }
-  .screenshot-maps { height: 388px; --img-width: 1394px; --img-left: -395px; --img-top: -371px; }
-  .screenshot-counts { height: 90px; --img-width: 1815px; --img-left: -514px; --img-top: -529px; }
-  .screenshot-uncomputed { height: 73px; --img-width: 1815px; --img-left: -514px; --img-top: -1055px; }
-  .screenshot-details { height: 437px; --img-width: 1815px; --img-left: -514px; --img-top: -1240px; }
-  .screenshot-header { height: 58px; --img-width: 1368px; --img-left: -95px; --img-top: 0px; }
-  .api-highlight { position: absolute; top: 10px; right: 1px; width: 47px; height: 39px; border: 4px solid var(--accent); border-radius: 10px; }
-  .screenshot-mobile { width: 390px; height: 493px; --img-width: 390px; margin-inline: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 29px; }
-  th, td { padding: 11px 16px; border-bottom: 2px solid var(--line); text-align: left; vertical-align: top; }
+  .band { background: var(--map); border-left: 7px solid var(--accent); padding: 16px 24px; margin-top: 22px; }
+  .badge {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--white);
+    background: var(--accent-dark);
+    font-size: 30px;
+    font-weight: 750;
+    line-height: 1;
+  }
+  .crop {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--wash);
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+  }
+  /* Crop the recorded UI using positions in the original image. */
+  .crop img {
+    display: block;
+    position: absolute;
+    max-width: none;
+    width: calc(var(--source-width, 1440px) * var(--scale));
+    height: auto;
+    left: calc(var(--crop-x, 0px) * var(--scale) * -1);
+    top: calc(var(--crop-y, 0px) * var(--scale) * -1);
+  }
+  .screenshot-maps {
+    --scale: 1.11;
+    --crop-x: 407px;
+    --crop-y: 384px;
+    width: calc(934px * var(--scale));
+    height: calc(454px * var(--scale));
+  }
+  .screenshot-mobile {
+    --source-width: 390px;
+    --scale: 1.33;
+    width: calc(390px * var(--scale));
+    height: calc(493px * var(--scale));
+    margin-inline: auto;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 30px; }
+  th, td { padding: 12px 16px; border-bottom: 2px solid var(--line); text-align: left; vertical-align: top; }
   thead { background: var(--wash); color: var(--accent-dark); }
   .results th:not(:first-child), .results td { text-align: right; }
   .results td { font-weight: 750; white-space: nowrap; }
   .results tbody th { font-weight: 650; }
-  .inline-link { display: inline-block; }
-  .steps { margin: 10px 0 0; padding-left: 1.3em; }
-  .steps li + li { margin-top: 10px; }
-  .verification-table th:first-child { white-space: nowrap; }
-  .sources-table th, .sources-table td { padding: 7px 12px; font-size: 25px; line-height: 1.38; }
-  #resources .split { grid-template-columns: 560px minmax(0, 1fr); margin-top: 18px; }
-  .supplement { margin-top: 16px; padding: 10px 18px; background: var(--wash); border-left: 4px solid var(--line); }
-  .supplement h3 { font-size: 26px; }
+  code { font: inherit; font-weight: 750; white-space: nowrap; }
+
+  .cover .lead { margin-top: 5px; }
+  .cover .tour { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 40px; margin-top: 8px; }
+  .cover .screenshot-maps { --scale: 1.28; }
+  .cover-example { padding: 22px 30px 22px; }
+  .cover-example h2 { display: flex; align-items: center; gap: 12px; font-size: 34px; }
+  .cover-example .badge { color: var(--accent-dark); background: var(--white); }
+  .cover-example .hero-value { margin-top: 14px; }
+  .cover-example .scope { font-size: 28px; padding-top: 14px; border-top: 2px solid var(--line); margin-top: 18px; }
+  .map-marker { position: absolute; top: 48px; right: 18px; }
+  .cover-purpose { padding: 0 10px 0 24px; border-left: 5px solid var(--line); }
+  .cover-purpose p { margin-top: 6px; }
+  .cover-note { margin-top: 11px; padding-block: 9px; font-size: 28px; }
+
+  .proposal {
+    margin-top: 28px;
+    padding: 31px 44px 34px;
+    background: var(--map);
+    border-top: 7px solid var(--accent);
+  }
+  .proposal blockquote { margin: 23px 0 26px; font-size: 67px; font-weight: 750; letter-spacing: -.025em; line-height: 1.34; }
+  .use-case {
+    display: grid;
+    grid-template-columns: 390px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 30px;
+    margin-top: 27px;
+    padding: 28px 36px;
+    background: var(--accent-dark);
+    color: var(--white);
+  }
+  .use-case p { font-size: 38px; }
+  #problem .band { margin-top: 24px; }
+
+  .screen-workbench {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    gap: 20px;
+    justify-content: center;
+    align-items: start;
+    margin-top: 17px;
+  }
+  .screen-settings { display: grid; gap: 10px; }
+  .screen-settings .crop { --scale: 1.25; --crop-x: 111px; width: calc(269px * var(--scale)); }
+  .screenshot-settings { --crop-y: 499px; height: calc(150px * var(--scale)); }
+  .screenshot-conditions { --crop-y: 724px; height: calc(244px * var(--scale)); }
+  .screen-control { position: relative; padding-left: 54px; }
+  .screen-control .badge { position: absolute; left: 0; }
+  .choose-marker { top: 17px; }
+  .compare-marker { top: 15px; }
+  .criteria-marker { top: 137px; }
+  #settings figure { width: max-content; margin-inline: auto; }
+  #settings figcaption { margin-left: 54px; }
+  .instructions {
+    margin-top: 14px;
+    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr) minmax(0, 1.12fr);
+  }
+  .instruction { display: flex; align-items: start; gap: 12px; border-top: 2px solid var(--line); padding-top: 12px; }
+  .instruction h3 { font-size: 31px; }
+  .instruction p { font-size: 28px; margin-top: 4px; }
+  #settings .band { font-size: 28px; padding-block: 10px; margin-top: 12px; }
+
+  #comparison .split { grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr); align-items: stretch; margin-top: 31px; }
+  .outcomes thead th { padding-block: 18px; }
+  .outcomes tbody th, .outcomes tbody td { vertical-align: middle; padding-block: 27px; }
+  .outcomes tbody th { font-size: 32px; }
+  .outcomes tbody td { font-size: 52px; letter-spacing: -.025em; }
+  .outcomes .reading { display: block; font-size: 28px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+  .estimate-note { margin: 13px 16px 0; font-size: 28px; }
+  .change { padding: 31px 31px 35px; }
+  .change .hero-value { font-size: 133px; margin: 19px 0; }
+  .change h3 { font-size: 34px; }
+  .city-difference { border-top: 2px solid var(--line); margin-top: 9px; padding: 20px 8px 0; }
+  .city-difference p { margin-top: 8px; }
+
+  .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 24px; align-items: stretch; margin-top: 27px; }
+  .flow .panel { padding: 27px 32px 29px; }
+  .flow .arrow { align-self: center; font-size: 43px; color: var(--accent); font-weight: 750; }
+  .metric { font-size: 73px; font-weight: 800; color: var(--accent-dark); line-height: 1.14; letter-spacing: -.03em; }
+  .metric .qualifier { font-size: .62em; }
+  .panel .metric { margin-top: 8px; }
+  .method > div { padding: 21px 29px 16px 0; border-top: 3px solid var(--line); }
+  .method p { margin-top: 12px; font-size: 37px; line-height: 1.52; }
+  #gtfs .band { margin-top: 25px; padding-block: 21px; font-size: 31px; }
+
+  .precedents { margin-top: 26px; }
+  .precedents col:first-child { width: 20%; }
+  .precedents col:nth-child(2) { width: 35%; }
+  .precedents th, .precedents td { padding: 17px 25px 17px 18px; }
+  .precedents tbody td { font-size: 33px; line-height: 1.53; }
+  .precedents tbody th { font-size: 34px; }
+  .precedents th:last-child, .precedents td:last-child { background: var(--map); padding-left: 27px; }
+  .precedents strong { color: var(--accent-dark); }
+  #precedents .band { margin-top: 21px; }
+
+  .roles { gap: 25px; }
+  .roles > div { border-top: 2px solid var(--line); padding: 11px 12px 0 0; }
+  .roles h3 { font-size: 32px; }
+  .roles p { margin-top: 5px; font-size: 28px; }
+  #utility .split { grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); margin-top: 24px; }
+  #utility .dark h3 { font-size: 41px; }
+  #utility .conditions { font-size: 28px; }
+  .candidate-results { margin-top: 8px; }
+  .candidate-results thead { background: transparent; color: inherit; }
+  .candidate-results tbody th, .candidate-results td { font-size: 41px; line-height: 1.35; padding-block: 4px; }
+  .candidate-results .lowest { color: var(--accent-dark); background: var(--map); }
+  .candidate-results .lowest th, .candidate-results .lowest td { font-weight: 800; }
+  .fieldwork { margin-top: 32px; border-left: 5px solid var(--line); padding-left: 27px; }
+  .fieldwork p { margin-top: 15px; font-size: 34px; }
+
+  #quality .split { grid-template-columns: minmax(0, 1.57fr) minmax(0, 1fr); }
+  #quality .stack { gap: 26px; }
+  #quality .hero-value { font-size: 117px; }
+  #quality .hero-value .verdict { font-size: .63em; letter-spacing: 0; white-space: nowrap; }
+  #quality table th:first-child { width: 24%; }
+  #quality tbody th, #quality td { padding-block: 21px; }
+  #quality figure { padding: 12px 18px 12px; }
+  #quality figcaption { text-align: center; }
+
+  .same-result { margin-top: 26px; }
+  .same-result > h3 {
+    text-align: center;
+    background: var(--accent-dark);
+    color: var(--white);
+    font-size: 57px;
+    padding: 16px 24px 20px;
+  }
+  .channels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--map);
+  }
+  .channel { position: relative; padding: 45px 28px 28px; }
+  .channel + .channel { border-left: 2px solid var(--line); }
+  .channel::before {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 27px;
+    top: 0;
+    left: 50%;
+    background: var(--accent);
+  }
+  .channel h3 { font-size: 38px; }
+  .channel p { margin-top: 10px; font-size: 33px; line-height: 1.48; }
+  #challenge .split { align-items: start; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); margin-top: 29px; }
+  .plan { border-top: 3px solid var(--line); padding: 17px 18px 0 0; }
+  .plan p { margin-top: 11px; }
+  #challenge .band { margin: 0; font-size: 32px; padding: 20px 25px; }
+  #challenge .band a { display: inline-block; margin-top: 7px; }
+
+  #maintenance .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.17fr); align-items: stretch; margin-top: 24px; }
+  #maintenance .panel { padding: 22px 24px; }
+  .steps { margin: 15px 0 0; padding-left: 1.45em; font-size: 30px; line-height: 1.48; }
+  .steps li + li { margin-top: 14px; }
+  .steps li::marker { color: var(--accent-dark); font-weight: 750; }
+  .sources-table th, .sources-table td { padding: 9px 13px; font-size: 28px; line-height: 1.38; }
+  #maintenance .sources-table { margin-top: 12px; }
+  #maintenance .sources-table th:first-child { width: 41%; }
+  #maintenance .role-caption { border-bottom: 2px solid var(--line); margin-top: 26px; padding-bottom: 10px; font-size: 33px; }
+  #maintenance .roles { margin-top: 13px; }
+  #maintenance .roles > div { border-top: 0; }
+  #maintenance .roles p { font-size: 30px; }
+
+  #resources .content { display: flex; flex-direction: column; }
+  #resources .split { grid-template-columns: minmax(0, .83fr) minmax(0, 1fr); margin-top: 25px; }
+  #resources .sources-table th:first-child { width: 43%; }
+  #resources .sources-table tbody th, #resources .sources-table td { padding-block: 8px; }
+  .access-links { font-size: 28px; }
+  .version { padding: 18px 23px; font-size: 28px; }
+  .supplement { margin-top: auto; padding: 11px 19px; background: var(--wash); border-left: 4px solid var(--line); }
+  .supplement h3 { font-size: 27px; }
   .supplement ul { margin: 4px 0 0; padding-left: 1.2em; }
-  .links { display: grid; gap: 16px; }
-  .links a { overflow-wrap: anywhere; }
-  code { font-size: .94em; font-family: inherit; font-weight: 700; overflow-wrap: anywhere; }
-  .small code { font-size: inherit; }
-  .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 15px; align-items: stretch; margin-top: 24px; }
-  .flow .arrow { align-self: center; font-size: 40px; color: var(--accent); font-weight: 750; }
   [hidden] { display: none !important; }
   @media screen {
     main { width: 1920px; margin-inline: auto; zoom: var(--deck-zoom, 1); }
@@ -116,7 +310,7 @@
       position: fixed; z-index: 2; inset: auto 24px 22px auto;
       width: min(700px, calc(100% - 48px)); max-height: min(55vh, 420px); overflow: auto;
       padding: 20px 26px; border-radius: 15px; border: 2px solid var(--line);
-      background: var(--accent-dark); color: var(--white); box-shadow: 0 8px 35px #20343b55;
+      background: var(--accent-dark); color: var(--white);
       font-size: 24px;
     }
     .presenter p + p { margin-top: 8px; }
@@ -134,285 +328,311 @@
 <body>
 <main>
 <section class="slide cover" id="tour" aria-labelledby="title-tour">
-  <header class="masthead"><span>アーバンデータチャレンジ</span><span>画面ツアー · DriedSandwich</span></header>
+  <header class="masthead"><span>DriedSandwich</span><span>アーバンデータチャレンジ</span></header>
   <div class="content">
     <h1 id="title-tour">投票所まで何分</h1>
-    <p class="lead">香川県高松市の<span data-fact="counts.districts" data-suffix="投票区">70投票区</span>で、投票所を閉じて近くへ振り替えたときの、<span data-fact="assumptions.minimumAge" data-suffix="歳以上">65歳以上</span>の移動負担を比べる。</p>
+    <p class="lead">高松市の<span data-fact="counts.districts" data-suffix="投票区">70投票区</span>で会場の振替を仮定し、<span data-fact="assumptions.minimumAge" data-suffix="歳以上">65歳以上</span>の住民の片道時間を比べます。</p>
     <div class="tour">
       <figure>
-        <div class="screen-group">
-          <div class="crop screenshot-hero"><img src="../submission/screens/1440-closure.png" alt="適用中の変更案について、新たに基準を超える推計人数を表示"></div>
-          <div class="screen-workbench">
-            <div class="screen-settings">
-              <div class="crop screenshot-settings"><img src="../submission/screens/1440-closure.png" alt="閉鎖する投票所と代替先の設定欄の上部"></div>
-              <div class="crop screenshot-conditions"><img src="../submission/screens/1440-closure.png" alt="変更案を比較するボタンと移動手段の設定"></div>
-            </div>
-            <div class="crop screenshot-maps"><img src="../submission/screens/1440-closure.png" alt="高松市全体の基準超過人数と、現状・変更案の地図を左右に表示"></div>
-          </div>
-          <span class="badge pin" aria-hidden="true" style="left: 315px; top: 12px">①</span>
-          <span class="badge pin" aria-hidden="true" style="left: 737px; top: 221px">②</span>
-          <span class="badge pin" aria-hidden="true" style="left: 193px; top: 209px">③</span>
+        <div class="crop screenshot-maps">
+          <img src="../submission/screens/1440-closure.webp" alt="現状と変更案を左右に並べた高松市の地図。右が変更案。">
         </div>
-        <figcaption>実画面・<span data-fact="comparison.closedId" data-prefix="第" data-suffix="区">第5区</span>から<span data-fact="comparison.destinationId" data-prefix="第" data-suffix="区">第6区</span>への変更案を適用中</figcaption>
+        <figcaption>現会場 <span data-fact="comparison.closedId" data-prefix="第" data-suffix="区">第5区</span> 亀阜小学校体育館（亀岡町） ／ 振替例 <span data-fact="comparison.destinationId" data-prefix="第" data-suffix="区">第6区</span> 高松市保健センター（桜町）</figcaption>
       </figure>
-      <div class="rail">
-        <div class="rail-item"><span class="badge" aria-hidden="true">①</span><div>
-          <h3><span data-fact="comparison.closedId" data-prefix="第" data-suffix="区">第5区</span> → <span data-fact="comparison.destinationId" data-prefix="第" data-suffix="区">第6区</span></h3>
-          <p class="hero-value"><span data-fact="comparison.newOver">2,204</span><span class="small">人</span></p>
-          <p class="small">徒歩＋直通バスで新たに片道<span data-fact="comparison.thresholdMinutes" data-suffix="分">20分</span>を超える推計。両案で算定できた推計<span data-fact="comparison.district.transition.comparable" data-suffix="人">2,967人</span>が母数。</p>
-        </div></div>
-        <div class="rail-item"><span class="badge" aria-hidden="true">②</span><div><h3>現状と変更案</h3><p class="small">同じ条件で、市全体の基準超過人数を左右で読む。</p></div></div>
-        <div class="rail-item"><span class="badge" aria-hidden="true">③</span><div><h3><span data-fact="counts.closureOptions" data-suffix="案">350案</span>を比較</h3><p class="small">投票所を<span data-fact="description" data-format="excerpt" data-suffix="か所">1か所</span>閉じて振り替える条件を設定する。</p></div></div>
+      <div class="stack">
+        <div class="panel dark cover-example">
+          <h2><span><span data-fact="comparison.closedId" data-prefix="第" data-suffix="区">第5区</span> → <span data-fact="comparison.destinationId" data-prefix="第" data-suffix="区">第6区</span>の例</span></h2>
+          <p class="hero-value"><span data-fact="comparison.newOver">2,204</span><span class="unit"> 人</span></p>
+          <p>徒歩＋直通バスで新たに片道<span data-fact="comparison.thresholdMinutes" data-suffix="分">20分</span>を超える推計人数。</p>
+          <p class="scope">対象は<span data-fact="comparison.closedId" data-prefix="第" data-suffix="区">第5区</span>の<span data-fact="assumptions.minimumAge" data-suffix="歳以上">65歳以上</span><span class="phrase">（推計<span data-fact="comparison.district.estimatedPopulation" data-suffix="人">2,967人</span>）。</span></p>
+        </div>
+        <div class="cover-purpose"><h3>見直す前に比較</h3><p>選挙管理委員会（選管）・議会・住民が、負担の増える人数を区ごとに比べます。</p></div>
       </div>
     </div>
+    <p class="band cover-note">投票所を閉じて別の会場へ移すと仮定した制作者の試算。国勢調査の人口から推計します。</p>
   </div>
-  <footer class="foot"><span>出典 <a href="../submission/facts.json">facts.json</a> の scope・assumptions・counts・comparison、<a href="../README.md">README</a>、収録画面</span><span>画面ツアー</span></footer>
-  <aside class="speaker-note" hidden><p>右の人数は、左の画面と同じ投票所変更案を適用した結果です。上の新規超過、左右の市全体、左下の設定の順に見てください。</p></aside>
+  <footer class="foot"><span>出典 <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/submission/facts.json">資料の数値一覧</a> ／ 収録画面 ／ <a href="https://driedsandwich.github.io/polling-access-lab/">実行サイト</a></span></footer>
+  <aside class="speaker-note" hidden><p>投票所を閉じて別の会場へ振り替えるときの例です。両案で片道時間を算定した人口のうち、基準以内から基準超に変わる推計人数を示します。</p></aside>
+</section>
+
+<section class="slide" id="problem" aria-labelledby="title-problem">
+  <header class="masthead"><span>投票所まで何分</span><span>課題</span></header>
+  <div class="content">
+    <h2 id="title-problem">市議会の委員会は投票所の配置の検討を提言しました</h2>
+    <p class="lead"><span data-fact="assumptions.minimumAge" data-suffix="歳以上">65歳以上</span>の住民が徒歩やバスで行く場合に、振替で移動時間がどう変わるかを比べます。</p>
+    <figure class="proposal">
+      <h3>高松市議会の総務常任委員会</h3>
+      <blockquote>「各投票所の利用状況を踏まえて、<br>本市全体の投票所の最適化を検討すること。」</blockquote>
+      <figcaption>所管事務調査報告（委員会の調査と提言）「投票環境の向上について」<span data-source="city-report-year" data-suffix="年">2026年</span></figcaption>
+    </figure>
+    <div class="use-case">
+      <h3>この作品が役立つ場面</h3>
+      <p>会場の見直しを話し合う前に、移動時間が延びる地域や、帰りの便を確かめたい地域を絞ります。</p>
+    </div>
+    <p class="band">会場の利用状況を踏まえた配置の検討に、振替前後の移動時間も材料として示します。</p>
+  </div>
+  <footer class="foot"><span>出典 <a href="https://www.city.takamatsu.kagawa.jp/kurashi/shigikai/kaigi/katsudo/shokanjimu_R7.files/soumu.pdf">高松市議会の所管事務調査報告</a> ／ <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/deck/SOURCES.md">引用と出典一覧</a></span></footer>
+  <aside class="speaker-note" hidden><p>高松市議会の総務常任委員会の提言を背景に、制作者が想定した利用場面です。</p></aside>
 </section>
 
 <section class="slide" id="settings" aria-labelledby="title-settings">
-  <header class="masthead"><span>投票所まで何分</span><span>画面ツアー</span></header>
+  <header class="masthead"><span>投票所まで何分</span><span>画面の使い方</span></header>
   <div class="content">
-    <h2 id="title-settings">案を設定し、画面の下で影響を読む</h2>
-    <p class="lead">「閉鎖する投票所」から直線距離が近い<span data-fact="assumptions.candidateCount" data-suffix="候補">5候補</span>のうち、代替先を選んで「変更案を比較」。</p>
-    <div class="tour">
-      <figure>
-        <div class="screen-group">
-          <div class="crop screenshot-counts"><img src="../submission/screens/1440-closure.png" alt="市全体の現状と変更案の基準超過人数"></div>
-          <div class="crop screenshot-uncomputed"><img src="../submission/screens/1440-closure.png" alt="左右の地図の下に表示する市全体の経路集計の内訳"></div>
-          <div class="crop screenshot-details"><img src="../submission/screens/1440-closure.png" alt="画面下の影響の内訳。対象区の基準超過、片道時間の分布、人口の内訳を対比"></div>
+    <h2 id="title-settings">振替先を選んで比較を押すと変更案が地図と人数に出ます</h2>
+    <figure>
+      <div class="screen-workbench">
+        <div class="screen-settings">
+          <div class="screen-control">
+            <span class="badge choose-marker" aria-hidden="true">①</span>
+            <div class="crop screenshot-settings"><img src="../submission/screens/1440-closure.webp" alt="① 閉鎖する投票所と代替先を選ぶ欄"></div>
+          </div>
+          <div class="screen-control">
+            <span class="badge compare-marker" aria-hidden="true">②</span>
+            <span class="badge criteria-marker" aria-hidden="true">③</span>
+            <div class="crop screenshot-conditions"><img src="../submission/screens/1440-closure.webp" alt="② 変更案を比較するボタンと③ 移動手段・片道時間の設定"></div>
+          </div>
         </div>
-        <figcaption>実画面・左右の集計欄と、画面下の「影響の内訳」を抜粋</figcaption>
-      </figure>
-      <div class="rail">
-        <div><h3>現状は推計<span data-fact="baseline.bus_walk.over" data-suffix="人">53,075人</span></h3><p class="small">徒歩＋直通バスで、片道<span data-fact="comparison.thresholdMinutes" data-suffix="分">20分</span>を超える市全体の推計人数。</p></div>
-        <div><h3>片道時間を出した人数</h3><p class="small">現状の徒歩＋直通バスでは推計<span data-fact="baseline.bus_walk.estimated" data-suffix="人">114,526人</span>。画面下の「影響の内訳」で対象区の推計と集計範囲を読む。</p></div>
-        <div><h3>徒歩と直通バスを切り替える</h3><p class="small">徒歩のみ／徒歩＋直通バスと、片道<span data-fact="assumptions.thresholdsMinutes.0">15</span>・<span data-fact="assumptions.thresholdsMinutes.1">20</span>・<span data-fact="assumptions.thresholdsMinutes.2" data-suffix="分">30分</span>の基準を両案に適用。</p></div>
-        <div class="panel small"><p>GTFS は停留所<span data-fact="counts.gtfsStops" data-suffix="か所">658か所</span>・収録<span data-fact="counts.gtfsTrips" data-suffix="便">1,034便</span>。検証記録は試験<span data-fact="verification.testsPassed" data-suffix="件">58件</span>合格。MCP は<span data-fact="verification.mcpTools" data-format="length" data-suffix="ツール">3ツール</span>。</p></div>
+        <div class="crop screenshot-maps"><img src="../submission/screens/1440-closure.webp" alt="現状と変更案を並べた地図と片道時間が基準を超える人数"></div>
       </div>
+      <figcaption>案は地図と人数に反映されます。徒歩＋直通バスでも徒歩の方が早ければその時間を使います。</figcaption>
+    </figure>
+    <div class="three instructions">
+      <div class="instruction"><span class="badge" aria-hidden="true">①</span><div><h3>閉鎖を想定する投票所を選ぶ</h3><p>直線距離が近い<span data-fact="assumptions.candidateCount" data-suffix="候補">5候補</span>から代替先を選びます。</p></div></div>
+      <div class="instruction"><span class="badge" aria-hidden="true">②</span><div><h3>変更案を比較する</h3><p>「変更案を比較」を押すと、現状の右側に変更案の地図と人数が出ます。</p></div></div>
+      <div class="instruction"><span class="badge" aria-hidden="true">③</span><div><h3>移動手段と時間の基準を選ぶ</h3><p>徒歩のみ／徒歩＋直通バスと、<br>片道<span class="phrase"><span data-fact="assumptions.thresholdsMinutes.0">15</span>・<span data-fact="assumptions.thresholdsMinutes.1">20</span>・<span data-fact="assumptions.thresholdsMinutes.2" data-suffix="分">30分</span>超</span>の基準を両案に適用。</p></div></div>
     </div>
+    <p class="band">画面下の「影響の内訳」で片道時間の分布と両案で算定した人数、経路未算定（各案で片道時間を出せなかった人数）を示します。</p>
   </div>
-  <footer class="foot"><span>出典 <a href="../submission/facts.json">facts.json</a> の counts・baseline・assumptions・verification、<a href="../README.md">README</a>「使う人向け」、収録画面</span><span>設定と内訳</span></footer>
-  <aside class="speaker-note" hidden><p>投票所間の直線距離で代替先を選んだあと、移動手段と基準を両案に適用できます。市全体の集計から画面下の対象投票区の内訳をたどります。</p></aside>
+  <footer class="foot"><span>出典 <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/README.md#使う人向け">使う人向け</a> ／ 収録画面</span></footer>
+  <aside class="speaker-note" hidden><p>まず変更案を適用し、そのまま移動手段や時間基準を切り替えます。比較したい条件を左右の案でそろえられます。</p></aside>
 </section>
 
 <section class="slide" id="comparison" aria-labelledby="title-comparison">
-  <header class="masthead"><span>投票所まで何分</span><span>比較の読み方</span></header>
+  <header class="masthead"><span>投票所まで何分</span><span>結果の読み方</span></header>
   <div class="content">
-    <h2 id="title-comparison">対象区の変化と、市全体の増減を読む</h2>
-    <p class="lead"><span data-fact="comparison.closedId" data-prefix="第" data-suffix="区">第5区</span> → <span data-fact="comparison.destinationId" data-prefix="第" data-suffix="区">第6区</span> ／ 徒歩＋直通バス ／ 片道<span data-fact="comparison.thresholdMinutes" data-suffix="分">20分</span>超。ちょうど基準の時間は基準内。</p>
-    <div class="tour">
-      <div class="stack">
-        <figure>
-          <div class="crop screenshot-header"><img src="../submission/screens/1440-closure.png" alt="作品画面の右上に試算の根拠と API のリンク"><span class="api-highlight" aria-hidden="true"></span></div>
-          <figcaption>画面右上の「API」から <a href="https://driedsandwich.github.io/polling-access-lab/api/v1/index.json">読み取り API の索引</a>へ</figcaption>
-        </figure>
-        <table class="results">
-          <thead><tr><th scope="col">対象・指標</th><th scope="col">現状</th><th scope="col">変更案</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">対象区の基準超過（推計）</th><td><span data-fact="comparison.district.current.over" data-suffix="人">589人</span></td><td><span data-fact="comparison.district.changed.over" data-suffix="人">2,793人</span></td></tr>
-            <tr><th scope="row">対象区の片道時間・中央値</th><td><span data-fact="comparison.district.current.distribution.medianMinutes" data-suffix="分">16.03分</span></td><td><span data-fact="comparison.district.changed.distribution.medianMinutes" data-suffix="分">39.98分</span></td></tr>
-            <tr><th scope="row">対象区の片道時間・<span data-fact="comparison.district.current.distribution.p90Minutes" data-format="percentile" data-suffix="パーセンタイル">90パーセンタイル</span></th><td><span data-fact="comparison.district.current.distribution.p90Minutes" data-suffix="分">67.23分</span></td><td><span data-fact="comparison.district.changed.distribution.p90Minutes" data-suffix="分">93.47分</span></td></tr>
-            <tr><th scope="row">市全体の基準超過（推計）</th><td><span data-fact="comparison.city.current.over" data-suffix="人">53,075人</span></td><td><span data-fact="comparison.city.changed.over" data-suffix="人">55,279人</span></td></tr>
-            <tr><th scope="row">市全体で片道時間を算定（推計）</th><td><span data-fact="comparison.city.current.estimated" data-suffix="人">114,526人</span></td><td><span data-fact="comparison.city.changed.estimated" data-suffix="人">114,526人</span></td></tr>
-          </tbody>
-        </table>
-        <p class="small">対象区は両案で算定できた推計<span data-fact="comparison.district.transition.comparable" data-suffix="人">2,967人</span>。分位は算定済みの人口で重み付け。</p>
-      </div>
-      <div class="rail">
-        <div><h3>新たに基準を超える人数</h3><p class="small">両案で算定でき、基準内から基準超に変わる人。この案で推計<span data-fact="comparison.newOver" data-suffix="人">2,204人</span>。</p></div>
-        <div><h3>市全体の増減</h3><p class="small">変更案の基準超過人数から現状を引く。基準内へ戻る人や算定可否の変化も差に関わる。</p></div>
-        <div class="panel small"><h3>値と条件を照合</h3><p>読み取り専用の JSON API と MCP の<span data-fact="verification.mcpTools" data-format="length" data-suffix="ツール">3ツール</span>に、出典と版を付ける。検証記録は<span data-fact="verification.testsPassed" data-suffix="件">58件</span>合格。<a href="#reproduce">取り直し・照合の手順</a>へ。</p></div>
-      </div>
-    </div>
-  </div>
-  <footer class="foot"><span>出典 <a href="../submission/facts.json">facts.json</a> の comparison・verification、<a href="../README.md">README</a>「試算の方法と限界」、収録画面</span><span>比較の読み方</span></footer>
-  <aside class="speaker-note" hidden><p>新たに超過する人数は、現状と変更案の両方で算定できた人から数えます。市全体の増減は左右の集計差で、改善や算定可否の変化も関わります。</p></aside>
-</section>
-
-<section class="slide" id="population" aria-labelledby="title-population">
-  <header class="masthead"><span>投票所まで何分</span><span>推計の対象</span></header>
-  <div class="content">
-    <h2 id="title-population">国勢調査の小地域人口から投票区の人口を推計する</h2>
-    <p class="lead"><span data-fact="assumptions.populationYear" data-format="raw" data-suffix="年">2020年</span>国勢調査の小地域人口を使い、<span data-fact="assumptions.minimumAge" data-suffix="歳以上">65歳以上</span>を投票区に配分。</p>
+    <h2 id="title-comparison">新たに時間の基準を超える人数から振替先の影響を読み取れます</h2>
+    <p class="lead"><span data-fact="comparison.closedId" data-prefix="第" data-suffix="区">第5区</span> → <span data-fact="comparison.destinationId" data-prefix="第" data-suffix="区">第6区</span> ／ 徒歩＋直通バス ／ 片道<span data-fact="comparison.thresholdMinutes" data-suffix="分">20分</span>超</p>
     <div class="split wide-left">
       <div class="stack">
-        <div class="panel dark"><p class="label">高松市の公表人口</p><p class="hero-value"><span data-fact="counts.municipalPopulation" data-suffix="人">115,270人</span></p></div>
-        <div class="panel"><p class="metric-line"><strong class="metric"><span data-fact="counts.estimatedPopulation" data-suffix="人">115,019人</span></strong> 投票区に配分した推計人口</p><p class="small">徒歩＋直通バスの現状では推計<span data-fact="baseline.bus_walk.estimated" data-suffix="人">114,526人</span>の経路を算定。</p></div>
+        <table class="results outcomes"><thead><tr><th scope="col">対象と指標</th><th scope="col">現状</th><th scope="col">変更案</th></tr></thead><tbody>
+          <tr><th scope="row">対象区で片道<span data-fact="comparison.thresholdMinutes" data-suffix="分">20分</span>を超える人</th><td><span data-fact="comparison.district.current.over" data-suffix="人">589人</span></td><td><span data-fact="comparison.district.changed.over" data-suffix="人">2,793人</span></td></tr>
+          <tr><th scope="row">対象区の片道時間の中央値<span class="reading">短い順に数えて半数に達する時間</span></th><td><span data-fact="comparison.district.current.distribution.medianMinutes" data-suffix="分">16.03分</span></td><td><span data-fact="comparison.district.changed.distribution.medianMinutes" data-suffix="分">39.98分</span></td></tr>
+          <tr><th scope="row">市全体で片道<span data-fact="comparison.thresholdMinutes" data-suffix="分">20分</span>を超える人</th><td><span data-fact="comparison.city.current.over" data-suffix="人">53,075人</span></td><td><span data-fact="comparison.city.changed.over" data-suffix="人">55,279人</span></td></tr>
+        </tbody></table>
+        <p class="estimate-note">人数は国勢調査の<span data-fact="assumptions.minimumAge" data-suffix="歳以上">65歳以上</span>人口から推計します。<br>中央値は片道時間を算定できた人で求めます。</p>
       </div>
       <div class="stack">
-        <div class="panel lit"><h3>小地域が複数の投票区にまたがる場合</h3><p>対応する投票区に均等配分し、整数にした余りは投票区IDの小さい順に配る。分割した小地域は<span data-fact="counts.splitAreas">53</span>。</p></div>
-        <table aria-label="小地域の集計範囲"><tbody>
-          <tr><th scope="row">国勢調査の小地域行</th><td><span data-fact="counts.censusSmallAreaRows" data-suffix="行">277行</span></td></tr>
-          <tr><th scope="row">国勢調査と対応した小地域</th><td><span data-fact="counts.matchedCensusAreas">228</span></td></tr>
-          <tr><th scope="row">数値人口のある小地域</th><td><span data-fact="counts.numericAreas">219</span></td></tr>
-          <tr><th scope="row">代表点のある小地域</th><td><span data-fact="counts.areasWithCentroid">219</span></td></tr>
-        </tbody></table>
-        <p class="small">出発地点には、小地域の境界から求めた面積重心を使う。</p>
+        <div class="panel dark change">
+          <h3>新たに片道<span data-fact="comparison.thresholdMinutes" data-suffix="分">20分</span>を超える人</h3>
+          <p class="hero-value"><span data-fact="comparison.newOver">2,204</span><span class="unit"> 人</span></p>
+          <p><span data-fact="comparison.closedId" data-prefix="第" data-suffix="区">第5区</span>の<span data-fact="assumptions.minimumAge" data-suffix="歳以上">65歳以上</span>の推計<span data-fact="comparison.district.estimatedPopulation" data-suffix="人">2,967人</span>のうち、現状は片道<span data-fact="comparison.thresholdMinutes" data-suffix="分">20分</span>以内で、振替後に超える人の推計です。</p>
+        </div>
+        <div class="city-difference"><h3>市全体の差</h3><p>影響は対象区だけで、基準以内へ戻る人はいません。市全体の増加も新たに超えた人数と同じです。</p></div>
       </div>
     </div>
   </div>
-  <footer class="foot"><span>出典 <a href="../submission/facts.json">facts.json</a> の counts・baseline・assumptions、<a href="../README.md">README</a>「試算の方法と限界」、<a href="../THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES</a></span><span>人口の配分</span></footer>
-  <aside class="speaker-note" hidden><p>小地域が複数の投票区に対応するときは均等に配分します。配分人口をもとに経路を探索し、片道時間が出た人口から基準超過を集計します。</p></aside>
+  <footer class="foot"><span>出典 <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/submission/facts.json">資料の数値一覧</a> ／ <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/README.md#試算の方法と限界">試算の方法と限界</a></span></footer>
+  <aside class="speaker-note" hidden><p>この例では対象区の推計人口全体について、前後の片道時間を算定しています。</p></aside>
 </section>
 
 <section class="slide" id="gtfs" aria-labelledby="title-gtfs">
-  <header class="masthead"><span>投票所まで何分</span><span>GTFS 賞 · 事業者公式配布データ</span></header>
+  <header class="masthead"><span>投票所まで何分</span><span>方法とデータ</span></header>
   <div class="content">
-    <h2 id="title-gtfs">その日のうちに帰れる組合せから、往路を推計する</h2>
-    <p class="lead">代表の日曜 <span data-fact="assumptions.serviceDate">2026-12-13</span>（日本時間）。移動手段は徒歩とことでんバスの直通便。</p>
+    <h2 id="title-gtfs">当日中に帰れる組合せから最短の行きの時間を採ります</h2>
+    <p class="lead">代表日 <span data-fact="assumptions.serviceDate">2026-12-13</span>（日）は時刻表に合わせて家を出る想定です。待ち時間の扱いは<span data-source="supplement-page" data-suffix="頁">11頁</span>。</p>
     <div class="flow" aria-label="往復条件">
-      <div class="panel lit"><p class="label">自宅側を出発</p><p class="metric"><span data-fact="assumptions.departureFrom">07:00</span> 以降</p></div>
+      <div class="panel lit"><p class="label">自宅側を出発</p><p class="metric"><span data-fact="assumptions.departureFrom">07:00</span> <span class="qualifier">以降</span></p></div>
       <span class="arrow" aria-hidden="true">→</span>
       <div class="panel lit"><p class="label">投票所に滞在</p><p class="metric"><span data-fact="assumptions.visitMinutes" data-suffix="分">10分</span></p></div>
       <span class="arrow" aria-hidden="true">→</span>
-      <div class="panel lit"><p class="label">自宅側に帰着</p><p class="metric"><span data-fact="assumptions.returnBy">19:00</span> まで</p></div>
+      <div class="panel lit"><p class="label">自宅側に帰着</p><p class="metric"><span data-fact="assumptions.returnBy">19:00</span> <span class="qualifier">まで</span></p></div>
     </div>
-    <div class="split wide-left">
-      <div class="stack">
-        <div class="panel"><h3>徒歩は同じ陸域内</h3><p>小地域の面積重心、投票所の施設代表点、停留所を結ぶ徒歩区間は、直線距離を<span data-fact="assumptions.walkingDetourFactor" data-suffix="倍">1.3倍</span>し、時速<span data-fact="assumptions.walkingSpeedKmh" data-suffix="km">3km</span>で換算。秒単位に丸める。</p></div>
-        <div class="panel"><h3>直通便と徒歩で往復を組む</h3><p>停留所までの徒歩は各端で<span data-fact="assumptions.maxWalkToStopMinutes" data-suffix="分">12分</span>以内。帰着条件を満たす組合せから往路が最短のものを採用。バスの時刻表に合わせて出発する条件で計算する。</p></div>
+    <div class="split method">
+      <div>
+        <h3>町丁・字などの人口を投票区に配分</h3>
+        <p><span data-fact="assumptions.populationYear" data-format="raw" data-suffix="年">2020年</span>国勢調査の<span data-fact="assumptions.minimumAge" data-suffix="歳以上">65歳以上</span>人口を使います。小地域（町丁・字など）の面積から求めた中心を出発点にし、複数の投票区にまたがる人口は等分し、端数を区番号順に配ります。</p>
       </div>
-      <div class="panel dark">
-        <h3>ことでんバス公式の GTFS-JP</h3>
-        <p class="small"><span data-fact="feed.version">ことでんバス_20261001-20270331</span></p>
-        <p class="small">有効期間 <span data-fact="feed.start">2026-10-01</span> ～ <span data-fact="feed.end">2027-03-31</span></p>
-        <p>停留所<span data-fact="counts.gtfsStops" data-suffix="か所">658か所</span>、収録<span data-fact="counts.gtfsTrips" data-suffix="便">1,034便</span>。うち計算対象の日曜は<span data-fact="counts.sundayTrips" data-suffix="便">435便</span>。</p>
-        <p class="small">現状の片道<span data-fact="assumptions.defaultThresholdMinutes" data-suffix="分">20分</span>超は、徒歩のみで推計<span data-fact="baseline.walk.over" data-suffix="人">60,690人</span>、徒歩＋直通バスで推計<span data-fact="baseline.bus_walk.over" data-suffix="人">53,075人</span>。</p>
-        <p class="small"><a href="https://www.kotoden.co.jp/publichtm/gtfs/index.html">ことでんバス公式配布ページ</a></p>
+      <div>
+        <h3>徒歩と乗り換えのない便で往復を組む</h3>
+        <p>市の行政界で同じ陸地と判定した地点間（<span data-source="supplement-page" data-suffix="頁">11頁</span>）では、直線距離の<span data-fact="assumptions.walkingDetourFactor" data-suffix="倍">1.3倍</span>を時速<span data-fact="assumptions.walkingSpeedKmh" data-suffix="km">3km</span>（山口市の平地の設定例）で歩く想定です。停留所までの徒歩は両端で<span data-fact="assumptions.maxWalkToStopMinutes" data-suffix="分">12分</span>以内とします。</p>
       </div>
     </div>
+    <p class="band"><a href="https://www.kotoden.co.jp/publichtm/gtfs/index.html">ことでんバスの停留所・時刻表（GTFS-JP）</a>を使います。GTFS は公共交通データの国際標準形式です。<br>主催の「その他のGTFSデータを使用している作品」として<a href="https://urbandata-challenge.jp/udc2026_entry">GTFS 賞の応募対象</a>に該当します。</p>
   </div>
-  <footer class="foot"><span>出典 <a href="../submission/facts.json">facts.json</a> の assumptions・feed・counts・baseline、<a href="../README.md">README</a>「試算の方法と限界」「出典と利用条件」</span><span>GTFS と時間条件</span></footer>
-  <aside class="speaker-note" hidden><p>会場での滞在と帰宅の時刻を満たす組合せから、往路が最短のものを採用します。バスを使うときは時刻表に合わせて出発する前提です。</p></aside>
+  <footer class="foot"><span>出典 <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/README.md#試算の方法と限界">試算の方法と限界</a> ／ <a href="https://www.city.yamaguchi.lg.jp/uploaded/attachment/112362.pdf#page=86">歩行速度の参考</a> ／ <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/deck/SOURCES.md">引用と出典一覧</a></span></footer>
+  <aside class="speaker-note" hidden><p>収録した時刻表で決めた時刻のうちに出発して帰れる組合せから、行きの最短時間を採ります。</p></aside>
 </section>
 
-<section class="slide" id="reproduce" aria-labelledby="title-reproduce">
-  <header class="masthead"><span>投票所まで何分</span><span>再現と照合</span></header>
+<section class="slide" id="precedents" aria-labelledby="title-precedents">
+  <header class="masthead"><span>投票所まで何分</span><span>先行例との比較</span></header>
   <div class="content">
-    <h2 id="title-reproduce">同じ条件と版を指定して、推計を照合する</h2>
-    <p class="lead"><span data-fact="comparison.closedId" data-prefix="第" data-suffix="区">第5区</span> → <span data-fact="comparison.destinationId" data-prefix="第" data-suffix="区">第6区</span> ／ 徒歩＋直通バス ／ 片道<span data-fact="comparison.thresholdMinutes" data-suffix="分">20分</span>超</p>
-    <div class="three">
-      <div class="panel lit"><h3>比較画面</h3><p>閉鎖する投票所と代替先を選び「変更案を比較」。新たに基準を超える推計<span data-fact="comparison.newOver" data-suffix="人">2,204人</span>を確認。</p><p class="small"><a href="https://driedsandwich.github.io/polling-access-lab/">実行サイトを開く</a></p></div>
-      <div class="panel lit"><h3>静的 JSON API</h3><p><code>candidates</code> から <code>destinationId</code> が <span data-fact="comparison.destinationId">6</span> の要素を選び、<code>transitions.bus_walk[<span data-fact="comparison.thresholdMinutes">20</span>].newOver</code> を読む。</p><p class="small"><a href="https://driedsandwich.github.io/polling-access-lab/api/v1/closure/5.json">この案の閉鎖 JSON を開く</a></p></div>
-      <div class="panel lit"><h3>MCP（ローカル stdio）</h3><p><code>node mcp/server.mjs</code> で起動。<code>simulate_closure</code> に下の条件を渡し、<code>newOver</code> を照合。</p><p class="small"><a href="../mcp/README.md">接続方法と引数を開く</a></p></div>
-    </div>
-    <p class="band small"><code>{"closed_id": <span data-fact="comparison.closedId">5</span>, "destination_id": <span data-fact="comparison.destinationId">6</span>, "mode": "bus_walk", "threshold_minutes": <span data-fact="comparison.thresholdMinutes">20</span>}</code><br><code>dataVersion</code> の取得日 <span data-fact="dataVersion.retrievedOn">2026-12-13</span> ／ SHA ハッシュの先頭 <code><span data-fact="dataVersion.sha256Prefix">fb6939a34f37</span></code></p>
-    <div class="split">
-      <div><h3>同梱データを使う場合</h3><p>版を照合し <code>npm run build</code> で静的 API を再生成。<code>node scripts/serve.mjs</code> で同じ案を開き、<code>npm test</code> で確かめる。</p></div>
-      <div><h3>原本の版を更新する場合</h3><p>更新版を照合して <code>npm run fetch -- --refresh</code>。市の区域欄から手元入力を用意し、<code>npm run calculate</code> で再計算。手順は <a href="../README.md#原本から再計算">README「原本から再計算」</a>。</p></div>
-    </div>
+    <h2 id="title-precedents">振替の影響を日曜の往復条件と高齢者の推計人数で示します</h2>
+    <table class="precedents">
+      <colgroup><col><col><col></colgroup>
+      <thead><tr><th scope="col">名称</th><th scope="col">公開の説明で確かめた機能</th><th scope="col">この作品でできること</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://github.com/openkawasaki/govote-kawasaki">GoVote KAWASAKI</a></th><td>川崎市内の投票所や期日前投票所、選挙ポスター掲示場などを確認できる。</td><td>会場の振替を試し、<strong>現状との<span class="phrase">移動時間の差</span></strong>を人数と時間の表で読めるようにした。</td></tr>
+        <tr><th scope="row"><a href="https://www.esri.com/ja-jp/industries/elections/workflows/planning">Esri の選挙計画</a></th><td>人口統計、アクセス条件、施設や政策基準を組み合わせて投票所候補を評価する。</td><td>高松市の近隣<span data-fact="assumptions.candidateCount" data-suffix="候補">5候補</span>と片道の基準をそろえ、<strong>新たに基準を超える<span data-fact="assumptions.minimumAge" data-suffix="歳以上">65歳以上</span></strong>を推計する。</td></tr>
+        <tr><th scope="row"><a href="https://www.sice.or.jp/kaishi/ronbun/ron2000/jcmsi201302.htm#paper9">村田・小西の高槻市の研究</a></th><td>投票所配置の変更を検討し、遠くなる住民への支援として無料送迎バスも試算する。</td><td>公開された路線バスの時刻表で<strong>日曜の往復</strong>を組み、住民が読み取れる画面と<span class="phrase">データ取得口で示す。</span></td></tr>
+      </tbody>
+    </table>
+    <p class="band">振替案ごとに条件をそろえ、算定できた範囲と新たに基準を超える人数を示します。</p>
   </div>
-  <footer class="foot"><span>出典 <a href="../submission/facts.json">facts.json</a> の comparison・dataVersion、<a href="../README.md">README</a>、<a href="../site/llms.txt">llms.txt</a>、<a href="../data/manifests/source-manifest.json">出典マニフェスト</a></span><span>値と版の照合</span></footer>
-  <aside class="speaker-note" hidden><p>画面、閉鎖案の JSON、ローカル MCP で同じ代替先と条件を指定します。結果を引用するときは取得日とハッシュの先頭も照合してください。</p></aside>
+  <footer class="foot"><span>出典 各行の公開資料 ／ <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/deck/SOURCES.md">引用と出典一覧</a></span></footer>
+  <aside class="speaker-note" hidden><p>先行例には投票所案内、立地評価、送迎バスを含む配置研究があります。本作は公開ダイヤでの往復と片道の新規超過人口を振替案ごとに結び付けています。</p></aside>
 </section>
 
 <section class="slide" id="utility" aria-labelledby="title-utility">
-  <header class="masthead"><span>投票所まで何分</span><span>審査項目 · 実用度</span></header>
+  <header class="masthead"><span>投票所まで何分</span><span>実用度</span></header>
   <div class="content">
-    <h2 id="title-utility">再編の候補を比べ、現地で確かめる論点を選ぶ</h2>
-    <p class="lead">選管・議会・住民が、投票所を見直す案の負担について話し合うための材料。</p>
-    <div class="three">
-      <div class="panel lit"><h3>選管 · 候補を絞るとき</h3><p>閉鎖候補と代替先を選び、片道の基準を新たに超える推計人数から、影響の大きい案を探す。</p></div>
-      <div class="panel lit"><h3>議会 · 案を審議するとき</h3><p>現状と変更案の差、試算の母数と時刻の前提をそろえ、施設や地域の事情と併せて検討する。</p></div>
-      <div class="panel lit"><h3>住民 · 案を確認するとき</h3><p>変更先で片道時間がどう変わるかを知り、坂道や会場への出入りなどの事情を伝える。</p></div>
+    <h2 id="title-utility">負担が増える案から現地で確かめる順番を考えられます</h2>
+    <p class="lead">選管・議会・住民による見直しの話し合いを想定した使い方です。</p>
+    <div class="three roles">
+      <div><h3>選管が経路を調べる</h3><p>影響が大きい地域から、停留所までの道と帰りの便を確認します。</p></div>
+      <div><h3>議会が案を審議する</h3><p>移動支援（先行例では送迎バス）を検討します。</p></div>
+      <div><h3>住民が地域の事情を伝える</h3><p>地図を見ながら、会場への<span class="phrase">出入りなどを</span>伝えます。</p></div>
     </div>
     <div class="split wide-left">
-      <div class="panel dark"><p class="label"><span data-fact="comparison.closedId" data-prefix="第" data-suffix="区">第5区</span> → <span data-fact="comparison.destinationId" data-prefix="第" data-suffix="区">第6区</span> · 徒歩＋直通バス</p><p class="hero-value"><span data-fact="comparison.newOver" data-suffix="人">2,204人</span></p><p>両案で算定できた推計<span data-fact="comparison.district.transition.comparable" data-suffix="人">2,967人</span>のうち、新たに片道<span data-fact="comparison.thresholdMinutes" data-suffix="分">20分</span>を超える推計。</p></div>
-      <div class="panel"><h3>差が大きい条件から現地を確認</h3><p>代替先を固定し、徒歩のみと徒歩＋直通バス、片道<span data-fact="assumptions.thresholdsMinutes.0">15</span>・<span data-fact="assumptions.thresholdsMinutes.1">20</span>・<span data-fact="assumptions.thresholdsMinutes.2" data-suffix="分">30分</span>を切り替え、基準超過と片道時間の算定範囲を比べる。差が大きい条件を手がかりに、停留所までの道や帰りの便を確認する。</p></div>
+      <div class="panel dark">
+        <h3><span data-fact="comparison.closedId" data-prefix="第" data-suffix="区">第5区</span>の振替先を比較</h3>
+        <p class="conditions">徒歩＋直通バス ／ 片道<span data-fact="comparison.thresholdMinutes" data-suffix="分">20分</span> ／ <span data-fact="assumptions.minimumAge" data-suffix="歳以上">65歳以上</span></p>
+        <table class="results candidate-results">
+          <thead><tr><th scope="col">振替先</th><th scope="col">新たに超える推計人数</th></tr></thead>
+          <tbody>
+            <tr class="lowest"><th scope="row"><span data-api="candidates[destinationId=4].destinationId" data-prefix="第" data-suffix="区">第4区</span></th><td><span data-api="candidates[destinationId=4].transitions.bus_walk.20.newOver" data-suffix="人">762人</span></td></tr>
+            <tr class="lowest"><th scope="row"><span data-api="candidates[destinationId=3].destinationId" data-prefix="第" data-suffix="区">第3区</span></th><td><span data-api="candidates[destinationId=3].transitions.bus_walk.20.newOver" data-suffix="人">762人</span></td></tr>
+            <tr><th scope="row"><span data-api="candidates[destinationId=2].destinationId" data-prefix="第" data-suffix="区">第2区</span></th><td><span data-api="candidates[destinationId=2].transitions.bus_walk.20.newOver" data-suffix="人">1,809人</span></td></tr>
+            <tr><th scope="row"><span data-api="candidates[destinationId=1].destinationId" data-prefix="第" data-suffix="区">第1区</span></th><td><span data-api="candidates[destinationId=1].transitions.bus_walk.20.newOver" data-suffix="人">2,121人</span></td></tr>
+            <tr><th scope="row"><span data-api="candidates[destinationId=6].destinationId" data-prefix="第" data-suffix="区">第6区</span></th><td><span data-api="candidates[destinationId=6].transitions.bus_walk.20.newOver" data-suffix="人">2,204人</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fieldwork"><h3>比較から現地確認へ</h3><p><span data-api="candidates[destinationId=4].destinationId" data-prefix="第" data-suffix="区">第4区</span>・<span data-api="candidates[destinationId=3].destinationId" data-prefix="第" data-suffix="区">第3区</span>が同数で最少です。基準を超えるのは現状<span data-fact="comparison.district.current.over" data-suffix="人">589人</span>と新たな<span data-api="candidates[destinationId=4].transitions.bus_walk.20.newOver" data-suffix="人">762人</span>の計<span data-api="candidates[destinationId=4].changed.bus_walk.thresholds.20.over" data-suffix="人">1,351人</span>です。基準以内へ戻る人はいません。</p><p>会場の広さや坂道は現地で確かめます。</p></div>
     </div>
   </div>
-  <footer class="foot"><span>出典 <a href="../submission/facts.json">facts.json</a> の comparison・assumptions、<a href="../README.md">README</a>「使う人向け」「試算の方法と限界」。利用場面は提案。</span><span>実用度</span></footer>
-  <aside class="speaker-note" hidden><p>選管が代替先を絞る場面では、基準と移動手段を切り替えて算定範囲と基準超過を確認します。負担が増える条件を手がかりに、停留所までの歩行や帰路を現地で確認できます。</p></aside>
+  <footer class="foot"><span>出典 <a href="https://driedsandwich.github.io/polling-access-lab/api/v1/closure/5.json">この投票区の振替候補データ</a> ／ <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/submission/facts.json">資料の数値一覧</a> ／ <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/README.md#使う人向け">使う人向け</a> ／ <a href="https://www.city.takamatsu.kagawa.jp/kurashi/shigikai/kaigi/katsudo/shokanjimu_R7.files/soumu.pdf">高松市議会の所管事務調査報告</a></span></footer>
+  <aside class="speaker-note" hidden><p>近い候補を同じ条件で比べ、時間の基準を新たに超える推計人数を読みます。</p></aside>
 </section>
 
 <section class="slide" id="quality" aria-labelledby="title-quality">
-  <header class="masthead"><span>投票所まで何分</span><span>審査項目 · 完成度</span></header>
+  <header class="masthead"><span>投票所まで何分</span><span>完成度</span></header>
   <div class="content">
-    <h2 id="title-quality">動く範囲と、試験で確認したこと</h2>
-    <p class="lead"><span data-fact="counts.districts" data-suffix="投票区">70投票区</span>・<span data-fact="counts.pollingPlaces" data-suffix="投票所">70投票所</span>の<span data-fact="counts.closureOptions" data-suffix="案">350案</span>、読み取り API <span data-fact="verification.apiFiles" data-suffix="ファイル">74ファイル</span>、MCP <span data-fact="verification.mcpTools" data-format="length" data-suffix="ツール">3ツール</span>。</p>
+    <h2 id="title-quality">画面と共通の計算処理で全案を照合しました</h2>
+    <p class="lead"><span data-fact="counts.districts" data-suffix="投票区">70投票区</span> × 直線距離が近い<span data-fact="assumptions.candidateCount" data-suffix="候補">5候補</span> ＝ 振替<span data-fact="counts.closureOptions" data-suffix="案">350案</span></p>
     <div class="split wide-left">
       <div class="stack">
-        <div class="panel dark"><p class="label">提出用記録 · 標準試験</p><p class="hero-value"><span data-fact="verification.testsPassed">58</span> / <span data-fact="verification.testsTotal" data-suffix="件">58件</span> 合格</p><p class="small">tsc エラー <span data-fact="verification.tscErrors" data-suffix="件">0件</span>。</p></div>
-        <table class="verification-table"><thead><tr><th scope="col">既存試験</th><th scope="col">検証内容</th></tr></thead><tbody>
-          <tr><th scope="row"><a href="../test/access.test.mjs">access</a></th><td>人口の内訳保存と静的 API の出力</td></tr>
-          <tr><th scope="row"><a href="../test/model.test.mjs">model</a></th><td>同日帰着、基準ちょうどの判定、経路の算定状況の変化</td></tr>
-          <tr><th scope="row"><a href="../test/mcp.test.mjs">mcp</a></th><td>同梱データで、この案の MCP と共通関数の出力が一致</td></tr>
+        <div class="panel dark"><p class="label">標準試験</p><p class="hero-value"><span data-fact="verification.testsPassed">58</span> / <span data-fact="verification.testsTotal" data-suffix="件">58件</span> <span class="verdict">合格</span></p></div>
+        <table><thead><tr><th scope="col">確認した動作</th><th scope="col">検証内容</th></tr></thead><tbody>
+          <tr><th scope="row">試算</th><td>往復の可否と全案・全手段・全基準での人数の内訳</td></tr>
+          <tr><th scope="row">結果の取得</th><td>プログラムや AI が読むデータの口（読み取り API）と、AI が試算を呼び出す口（MCP）の応答</td></tr>
+          <tr><th scope="row">画面操作</th><td>初期表示と代表例の操作・表示を確認</td></tr>
         </tbody></table>
-        <p class="small">同梱版の画面・API・MCP で新規超過の人数を照合。Chromium で幅<span data-fact="verification.overflow390Px" data-format="width" data-suffix="px">390px</span>の初期表示・変更案の選択中・適用後を確認。</p>
       </div>
       <figure class="panel">
-        <div class="crop screenshot-mobile"><img src="../submission/screens/390-closure.png" alt="モバイル幅で変更案を適用した画面の上部"></div>
-        <figcaption>変更案を適用した実画面。Chromium の確認項目は<span data-fact="verification.browserChecks" data-suffix="件">23件</span>。横はみ出し<span data-fact="verification.overflow390Px">0</span>、操作部の最小幅・高さは<span data-fact="verification.minControlWidthPx" data-suffix="px">44px</span>・<span data-fact="verification.minControlHeightPx" data-suffix="px">44px</span>。</figcaption>
+        <div class="crop screenshot-mobile"><img src="../submission/screens/390-closure.webp" alt="スマートフォン幅で変更案を適用した実画面"></div>
+        <figcaption>Chromiumで<span data-fact="verification.browserChecks" data-suffix="項目">23項目</span>を確認。幅<span data-fact="verification.overflow390Px" data-format="width" data-suffix="px">390px</span>で<span class="phrase">横はみ出し<span data-fact="verification.overflow390Px">0</span>。</span></figcaption>
       </figure>
     </div>
   </div>
-  <footer class="foot"><span>出典 <a href="../submission/facts.json">facts.json</a> の counts・verification、<a href="../README.md">README</a>「再現と開発」、<a href="../submission/screens/check.json">画面検証記録</a>、収録画面</span><span>完成度</span></footer>
-  <aside class="speaker-note" hidden><p>試験は、時間を算定するモデル、画面と API の共通関数、MCP の応答を確かめています。この変更案は同梱版の画面と API、MCP でも照合しました。</p></aside>
+  <footer class="foot"><span>出典 <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/submission/facts.json">資料の数値一覧</a> ／ <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/submission/screens/check.json">画面検証記録</a></span></footer>
+  <aside class="speaker-note" hidden><p>標準試験と Chromium の操作確認は提出用の記録で確認できます。スマートフォン幅でも変更案を選んで適用できることを確認しています。</p></aside>
 </section>
 
 <section class="slide" id="challenge" aria-labelledby="title-challenge">
-  <header class="masthead"><span>投票所まで何分</span><span>審査項目 · 挑戦度</span></header>
+  <header class="masthead"><span>投票所まで何分</span><span>挑戦度</span></header>
   <div class="content">
-    <h2 id="title-challenge">帰れる条件と、負担が増える人口をつなぐ</h2>
-    <p class="lead">小地域からの往復、投票先の変更、人口の基準超過を、同じ条件で繰り返し比較できるようにした。</p>
-    <div class="split wide-left">
-      <div class="stack">
-        <div class="panel lit"><h3>帰宅できる時刻から往路を選ぶ</h3><p>時刻表から帰着できる組合せに絞り、片道時間を比較。現状と変更案の両方で片道時間を出した人口から、新たに基準を超える人数を集計する。</p></div>
-        <div class="panel"><h3>地理と人口の単位が異なる</h3><p>統計の小地域を投票区へ配分し、直通便の時刻と同じ陸域内の徒歩をつなぐ。</p></div>
-        <blockquote class="band small">「結果に版、条件、出典、根拠 ID を付けています。」 <a href="../mcp/README.md">MCP の説明</a></blockquote>
-      </div>
-      <div class="panel dark">
-        <h3>AI が使う MCP の<span data-fact="verification.mcpTools" data-format="length" data-suffix="ツール">3ツール</span></h3>
-        <p class="small"><code>list_polling_places</code> ／ 投票所のIDと位置</p>
-        <p class="small"><code>district_access</code> ／ 現状の片道時間と経路集計の内訳</p>
-        <p class="small"><code>simulate_closure</code> ／ 振替案の前後と変化</p>
-        <p>議会資料を作るときは、閉鎖・代替先IDと基準を指定して取得する。AI が返す新規超過と比較可能人口を人が画面と照合し、<code>dataVersion</code> と根拠IDを出典に残す。</p>
-        <p class="small"><a href="#reproduce">比較条件と照合手順へ</a></p>
+    <h2 id="title-challenge">人と AI が同じ試算を条件と出典までたどれます</h2>
+    <p class="lead">日曜の往復条件と新たに基準を超える人口を結び付けた試算を、画面とデータで公開します。</p>
+    <div class="same-result">
+      <h3>同じ試算結果</h3>
+      <div class="channels">
+        <div class="channel"><h3>比較画面</h3><p>振替先を選んで比較すると、会場の位置を地図で、基準を超える人数と片道時間の分布を数字で見比べられます。</p></div>
+        <div class="channel"><h3>読み取り API</h3><p><span data-fact="verification.apiFiles" data-suffix="ファイル">74ファイル</span>を公開。投票所、現状、振替案、計算条件を取得できます。</p></div>
+        <div class="channel"><h3>AI が使う MCP</h3><p>閉鎖対象と振替先を指定すると、同じ版・同じ条件の画面と一致する試算結果を返します。</p></div>
       </div>
     </div>
-    <p class="band small">GTFS を更新したときは、元の版と更新版で同じ条件を照合し、基準超過人数と算定範囲の差を確かめてから引用する。<a href="#reproduce">更新・照合の手順</a></p>
+    <div class="split">
+      <div class="plan"><h3>これからの計画</h3><p>議会資料に引用する前に版・条件・出典を確認し、AI の回答と画面で、基準を超える人数と両案で算定できた人数を照合します。</p></div>
+      <div class="band"><p>API・MCP の根拠 ID <code><span data-api="candidates[destinationId=6].evidenceId">closure:5:6</span></code> は仮に閉じる区と振替先の順です。画面の区番号と照合します。</p><a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/mcp/README.md">MCP 接続方法</a></div>
+    </div>
   </div>
-  <footer class="foot"><span>出典 <a href="../submission/facts.json">facts.json</a> の assumptions・comparison・verification、<a href="../README.md">README</a>、<a href="../mcp/README.md">MCP の説明</a>。AI の利用場面は提案。</span><span>挑戦度</span></footer>
-  <aside class="speaker-note" hidden><p>AI に条件を渡すと、集計結果を機械で扱えます。人が画面と照合し、版と根拠IDを残しておくと、ダイヤ更新後にも同じ条件を確かめられます。</p></aside>
+  <footer class="foot"><span>出典 <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/mcp/README.md">MCP 接続方法</a> ／ <a href="https://driedsandwich.github.io/polling-access-lab/api/v1/index.json">読み取り API</a> ／ <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/README.md#試算の方法と限界">試算の方法と限界</a></span></footer>
+  <aside class="speaker-note" hidden><p>比較画面と API と MCP で同じ試算を取得できます。議会資料への引用はこれから確かめる利用場面です。</p></aside>
+</section>
+
+<section class="slide" id="maintenance" aria-labelledby="title-maintenance">
+  <header class="masthead"><span>投票所まで何分</span><span>挑戦度 ／ 続け方・広げ方</span></header>
+  <div class="content">
+    <h2 id="title-maintenance">原本を更新して再計算し他の町では地域データと設定を差し替えます</h2>
+    <div class="split">
+      <div class="panel lit">
+        <h3>高松市の原本が更新されたとき</h3>
+        <p>収録ダイヤは<span data-fact="feed.end">2027-03-31</span>まで有効。新ダイヤが出たら再計算します。</p>
+        <ol class="steps">
+          <li>原本を取得・照合 <code>npm run fetch</code><br>確認後に収録 <code>npm run fetch -- --refresh</code></li>
+          <li>人口・会場の表と投票区の割当を更新し、代表日と調査年を確かめます。</li>
+          <li>再計算 <code>npm run calculate</code><br>画面用データと API を生成 <code>npm run build</code></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>これからの計画 · 他の町へ</h3>
+        <table class="sources-table"><thead><tr><th scope="col">差し替えるデータ</th><th scope="col">全国での入手範囲</th></tr></thead><tbody>
+          <tr><th scope="row">小地域の年齢別人口・境界と行政界</th><td>国が配布。<a href="https://www.e-stat.go.jp/stat-search/files?cycle=0&amp;layout=datalist&amp;page=1&amp;tclass1=000001136472&amp;tclass3val=0&amp;toukei=00200521&amp;tstat=000001136464">e-Stat の人口</a> ／ <a href="https://www.e-stat.go.jp/index.php/help/data-definition-information/download">境界</a> ／ <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html">国の行政界</a></td></tr>
+          <tr><th scope="row">投票所の位置と<span class="phrase">投票区の割当</span></th><td><a href="https://www.digital.go.jp/resources/open_data/municipal-standard-data-set-test">国は投票所一覧の様式を推奨</a>。公開状況と割当は各市町村で確認。</td></tr>
+          <tr><th scope="row">バスの停留所と時刻表</th><td><a href="https://www.mlit.go.jp/commmmons/projectreport/11_02/">GTFS の整備・更新に地域差</a>。GTFS 未公開時の再計算は<span data-source="supplement-page" data-suffix="頁">11頁</span>。</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <h3 class="role-caption">これからの計画 · 役割の案</h3>
+    <div class="three roles">
+      <div><h3>使う人</h3><p>住民と議会が案を比べ、気になる道路や会場を挙げる。</p></div>
+      <div><h3>データを出す人</h3><p>選管は会場と区域を、交通事業者は最新の運行情報を示す。</p></div>
+      <div><h3>点検する人</h3><p>制作者が地域の協力者と収録版や現地の経路を点検する計画です。</p></div>
+    </div>
+  </div>
+  <footer class="foot"><span>出典 <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/README.md#原本から再計算">原本から再計算</a> ／ <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/README.md#再現と開発">再現と開発</a> ／ <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/deck/SOURCES.md">引用と出典一覧</a></span></footer>
+  <aside class="speaker-note" hidden><p>他の町へ展開する時は、入力に加えて高松市を前提とした設定を差し替える計画です。投票区の入力は各市町村の資料と利用条件に従って整備します。</p></aside>
 </section>
 
 <section class="slide" id="resources" aria-labelledby="title-resources">
-  <header class="masthead"><span>投票所まで何分</span><span>DriedSandwich</span></header>
+  <header class="masthead"><span>投票所まで何分</span><span>出典と補足</span></header>
   <div class="content">
-    <h2 id="title-resources">実行先・データの出典と利用条件</h2>
+    <h2 id="title-resources">試算の出典と現地で確かめる条件をたどれます</h2>
     <div class="split">
       <div class="stack">
-        <div class="panel dark links">
-          <div><p class="label">実行サイト</p><p class="small"><a href="https://driedsandwich.github.io/polling-access-lab/">https://driedsandwich.github.io/<wbr>polling-access-lab/</a></p></div>
-          <div><p class="label">公開 API（GET）</p><p class="small"><a href="https://driedsandwich.github.io/polling-access-lab/api/v1/index.json">JSON API の索引</a> ／ <a href="https://driedsandwich.github.io/polling-access-lab/openapi.json">OpenAPI</a></p></div>
-          <div><p class="label">MCP と AI 向け案内</p><p class="small"><a href="../mcp/README.md">MCP 接続方法（mcp/README.md）</a> ／ <a href="https://driedsandwich.github.io/polling-access-lab/llms.txt">llms.txt</a></p><p class="small"><code>node mcp/server.mjs</code> でローカル接続。</p></div>
+        <div class="panel dark">
+          <h3>作品と取得口</h3>
+          <p class="access-links"><a href="https://driedsandwich.github.io/polling-access-lab/">実行サイト</a> ／ <a href="https://driedsandwich.github.io/polling-access-lab/api/v1/index.json">読み取り API</a> ／ <a href="https://driedsandwich.github.io/polling-access-lab/openapi.json">OpenAPI 仕様書</a></p>
+          <p class="access-links"><a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/mcp/README.md">MCP 接続方法</a> ／ <a href="https://driedsandwich.github.io/polling-access-lab/llms.txt" style="white-space:nowrap">AI 向け案内</a></p>
+        </div>
+        <div class="panel version">
+          <h3>収録版と根拠の照合</h3>
+          <p>取得日 <span data-fact="dataVersion.retrievedOn">2026-12-13</span><br>収録データの版を照合する識別子 <code><span data-fact="dataVersion.sha256Prefix">fb6939a34f37</span></code></p>
+          <p><code>node mcp/server.mjs</code> で起動。<br><code>simulate_closure</code> に同じ条件を渡して人数を照合。</p>
+          <p><a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/submission/facts.json">資料の数値一覧</a> ／ <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/data/manifests/source-manifest.json">出典の取得記録</a> ／ <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/deck/NUMBERS.md">数の照合表</a></p>
         </div>
       </div>
-      <div class="stack">
-        <table class="sources-table" aria-label="データの出典と利用条件"><thead><tr><th scope="col">原データ</th><th scope="col">利用条件と加工</th></tr></thead><tbody>
-          <tr><th scope="row">高松市 <a href="https://opendata.smartcity-takamatsu.jp/ckan/dataset/polling_place_list">「投票所一覧」</a>・<a href="https://opendata.smartcity-takamatsu.jp/ckan/dataset/library">「図書館」</a></th><td><a href="https://opendata.smartcity-takamatsu.jp/odp/tos/">市オープンデータ利用規約</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 表示国際</a>）。名称・座標を抽出し現会場を補正。</td></tr>
-          <tr><th scope="row">高松市 <a href="https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/senkyo/oshirase/ichiran.files/202608itiran.pdf">「投票区・投票所一覧表」</a></th><td><a href="https://www.city.takamatsu.kagawa.jp/homepage/thissite.html">市サイトの著作権欄</a>。区域欄から配布するのは人口と所要時間の推計のみ（原文と町字・番地範囲の転記は配布対象外）。</td></tr>
-          <tr><th scope="row">総務省統計局 <a href="https://www.e-stat.go.jp/stat-search/files?layout=dataset&amp;stat_infid=000032163635">国勢調査 小地域集計</a>・<a href="https://www.e-stat.go.jp/help/data-definition-information/download">町丁・字等別境界</a></th><td><a href="https://www.e-stat.go.jp/terms-of-use">e-Stat 利用規約</a>「コンテンツを利用する際は出典を記載してください。」人口の抽出・配分、重心の計算。</td></tr>
-          <tr><th scope="row">ことでんバス <a href="https://www.kotoden.co.jp/publichtm/gtfs/index.html">公式 GTFS-JP</a></th><td><a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 表示国際</a>。直通便検索と停留所位置に加工。</td></tr>
-          <tr><th scope="row">国土交通省 <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html">国土数値情報 行政区域データ</a></th><td><a href="https://nlftp.mlit.go.jp/ksj/other/agreement.html">国土数値情報の利用規約</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 表示国際</a>）。高松市境界を抽出・簡略化。</td></tr>
-        </tbody></table>
-        <p class="small">自作コードは MIT。規約の引用は <a href="../THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES</a>、取得記録は <a href="../data/manifests/source-manifest.json">出典マニフェスト</a>。</p>
-      </div>
+      <table class="sources-table"><thead><tr><th scope="col">原データ</th><th scope="col">加工と利用条件</th></tr></thead><tbody>
+        <tr><th scope="row">高松市の<a href="https://opendata.smartcity-takamatsu.jp/ckan/dataset/polling_place_list">投票所一覧</a>・図書館</th><td>施設名と位置を抽出し会場を補正。市オープンデータ利用規約。</td></tr>
+        <tr><th scope="row">高松市の<a href="https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/senkyo/oshirase/ichiran.html" class="phrase">投票区・投票所一覧</a></th><td>区域欄を人口の配分に使用。<span class="phrase">配布は推計値。</span></td></tr>
+        <tr><th scope="row">国勢調査の<a href="https://www.e-stat.go.jp/stat-search/files?cycle=0&amp;layout=datalist&amp;page=1&amp;tclass1=000001136472&amp;tclass3val=0&amp;toukei=00200521&amp;tstat=000001136464">小地域人口</a> ／ <a href="https://www.e-stat.go.jp/index.php/help/data-definition-information/download">境界</a></th><td>人口の配分と重心の計算。<span class="phrase">e-Stat 利用規約。</span></td></tr>
+        <tr><th scope="row"><a href="https://www.kotoden.co.jp/publichtm/gtfs/index.html" class="phrase">ことでんバス公式 GTFS</a></th><td>停留所の位置と直通便の検索に使用。<span class="phrase">CC BY <span data-source="cc-by-version">4.0</span>。</span></td></tr>
+        <tr><th scope="row"><a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html" class="phrase">国土数値情報の行政区域</a></th><td>市境を抽出し簡略化。CC BY <span data-source="cc-by-version">4.0</span>。</td></tr>
+      </tbody></table>
     </div>
     <aside class="supplement small" aria-labelledby="title-supplement">
-      <h3 id="title-supplement">補足 · 今後の確かめ</h3>
+      <h3 id="title-supplement">補足</h3>
       <ul>
-        <li>市の一覧に施設がある投票区で単独閉鎖を想定した試算。実際の再編は、市の案内と候補施設の受入条件を確かめる。</li>
-        <li>国勢調査の公表人口のうち<span data-fact="counts.populationOutsideEstimate" data-suffix="人">251人</span>は配分の集計外。居住分布に照らして均等配分の影響を調べ、現在の有権者数を確認する。</li>
-        <li>現状の徒歩＋直通バスでは、配分人口のうち推計<span data-fact="baseline.bus_walk.uncalculated" data-suffix="人">493人</span>は時間の集計外。実際の道・坂・会場出入口で徒歩推計を確かめる。</li>
-        <li>代表日の日曜ダイヤで、鉄道・船・乗り継ぎは範囲外。自宅での待ち時間や遅延も含め、実際の往復との時間差を確かめる。</li>
-        <li>Chromium の確認項目を WebKit と Firefox でも確かめる。</li>
+        <li>市の一覧で投票所欄が「―」の<span data-source="district-without-place" data-prefix="第" data-suffix="区">第54区</span>は<span data-fact="counts.districts" data-suffix="投票区">70投票区</span>と<span data-fact="counts.closureOptions" data-suffix="案">350案</span>に含めません。市の行政界で一定面積以上の陸地を区別し、区画外の点は最寄りに寄せます。</li>
+        <li>投票区と対応し人数が公表された小地域の<span data-fact="assumptions.minimumAge" data-suffix="歳以上">65歳以上</span>人口を配分します。全市の公表人口<span data-fact="counts.municipalPopulation" data-suffix="人">115,270人</span>と配分した<span data-fact="counts.estimatedPopulation" data-suffix="人">115,019人</span>の差<span data-fact="counts.populationOutsideEstimate" data-suffix="人">251人</span>は集計外です。</li>
+        <li>現状（徒歩＋直通バス）で経路未算定の推計<span data-fact="baseline.bus_walk.uncalculated" data-suffix="人">493人</span>は、すべて島の投票区に配分した人数です。船での移動は試算に含めていません。</li>
+        <li>片道時間は家での待ち時間や遅延の分だけ短く出ます。個別の住居の位置と有権者数は対象外です。利用者の評価収集は今後の計画です。</li>
+        <li>再計算は徒歩のみでもバス時刻表を読むため、GTFS が未公開の地域では時刻表の取得・読み込みとバス経路の計算を省く変更が必要です。</li>
       </ul>
     </aside>
   </div>
-  <footer class="foot"><span>出典 <a href="../README.md">README</a>「試算の方法と限界」「出典と利用条件」、<a href="../submission/facts.json">facts.json</a>、<a href="../submission/screens/check.json">画面検証記録</a></span><span>実行先と出典</span></footer>
-  <aside class="speaker-note" hidden><p>実行サイト、読み取り API、AI 向け案内はここから開けます。MCP はリポジトリで起動し、データの利用条件は各出典のリンクを参照してください。</p></aside>
+  <footer class="foot"><span>出典 <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/deck/SOURCES.md">引用と出典一覧</a> ／ <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/THIRD_PARTY_NOTICES.md">利用条件の原文</a> ／ <a href="https://github.com/Driedsandwich/polling-access-lab/blob/main/README.md#試算の方法と限界">試算の方法と限界</a></span></footer>
+  <aside class="speaker-note" hidden><p>参照した公開資料の抜き書きと出典を一覧にしています。実際の判断では、現地の移動条件や会場の利用条件も確かめます。</p></aside>
 </section>
 </main>
 <aside id="presenter" class="presenter" aria-label="発表メモ" aria-live="polite" hidden>

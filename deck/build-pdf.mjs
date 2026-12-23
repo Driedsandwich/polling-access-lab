@@ -104,7 +104,9 @@ try {
   await page.evaluate(() => document.fonts.ready);
   report.details.print = await inspect(page);
   // Keep repo source labels in the PDF without embedding this machine's file URLs.
-  await page.locator('a[href^="../"]').evaluateAll(links => links.forEach(link => link.removeAttribute('href')));
+  await page.locator('a[href]').evaluateAll(links => links.forEach(link => {
+    if (link.protocol === 'file:' && !link.getAttribute('href').startsWith('#')) link.removeAttribute('href');
+  }));
   const pdf = await page.pdf({ path: fileURLToPath(new URL('deck.pdf', out)), preferCSSPageSize: true, printBackground: true });
   const pdfText = pdf.toString('latin1');
   const pageCount = [...pdfText.matchAll(/\/Type\s*\/Page\b/g)].length;
